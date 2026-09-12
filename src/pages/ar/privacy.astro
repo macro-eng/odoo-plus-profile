@@ -1,0 +1,49 @@
+---
+/**
+ * ar/privacy.astro — Privacy Policy.
+ */
+
+import PageLayout from '../../layouts/PageLayout.astro';
+const lang = 'ar';
+---
+
+<PageLayout
+  title="سياسة الخصوصية"
+  description="تعرف على كيفية جمعنا واستخدامنا وحمايتنا لبياناتك الشخصية ومعلومات شركتك."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">سياسة الخصوصية</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        نلتزم بحماية بياناتك وخصوصيتك بأعلى معايير الأمان السحابي.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm">
+      <div class="prose prose-invert prose-brand max-w-none text-content-secondary leading-relaxed space-y-6 card p-8 md:p-12">
+        <h2 class="text-2xl font-bold text-content mt-0">1. جمع البيانات</h2>
+        <p>
+          نحن نجمع فقط المعلومات الضرورية لتقديم خدماتنا لك، مثل الاسم، البريد الإلكتروني، رقم الهاتف، واسم الشركة عند تعبئتك لنموذج طلب العرض التجريبي أو التواصل معنا. كما نقوم بجمع بيانات استخدام مجهولة الهوية لتحسين أداء الموقع.
+        </p>
+
+        <h2 class="text-2xl font-bold text-content">2. استخدام البيانات</h2>
+        <p>
+          تُستخدم معلوماتك الشخصية حصرياً للتواصل معك بشأن طلبك، ولإرسال تحديثات هامة حول خدماتنا، ولتقديم الدعم الفني. لن نقوم أبداً ببيع أو تأجير معلوماتك لأي طرف ثالث.
+        </p>
+
+        <h2 class="text-2xl font-bold text-content">3. حماية البيانات</h2>
+        <p>
+          نحن نطبق إجراءات أمنية صارمة وتشفير متقدم لحماية بياناتك من الوصول غير المصرح به، أو التعديل، أو الإفشاء. استضافتنا السحابية متوافقة مع أحدث معايير الأمان. بالنسبة لعملائنا المشتركين، يتم تخزين قواعد بيانات الـ ERP في بيئات معزولة وآمنة.
+        </p>
+
+        <h2 class="text-2xl font-bold text-content">4. حقوقك</h2>
+        <p>
+          لك الحق في طلب الوصول إلى بياناتك الشخصية التي نحتفظ بها، أو طلب تصحيحها، أو حذفها في أي وقت عبر التواصل معنا.
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

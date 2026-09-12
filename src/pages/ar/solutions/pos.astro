@@ -1,0 +1,66 @@
+---
+/**
+ * ar/solutions/pos.astro
+ */
+
+import SolutionLayout from '../../../layouts/SolutionLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
+
+const features = [
+  {
+    title: 'العمل دون اتصال بالإنترنت (Offline Mode)',
+    description: 'يستمر الكاشير في العمل وإصدار الفواتير حتى في حال انقطاع الإنترنت، ويتم مزامنة البيانات تلقائياً عند عودة الاتصال.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243-4.242a5 5 0 00-1.414 7.072M5.636 18.364a9 9 0 010-12.728"/></svg>`
+  },
+  {
+    title: 'ربط مباشر بالمخزون والمحاسبة',
+    description: 'كل عملية بيع تقوم بتحديث كميات المخزون فوراً وإنشاء القيود اليومية في المحاسبة بدون تدخل بشري.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>`
+  },
+  {
+    title: 'دعم أجهزة الهاردوير المتعددة',
+    description: 'يتوافق النظام بسهولة مع ماسحات الباركود، طابعات الفواتير الحرارية، أدراج النقد، وموازين الوزن الإلكترونية.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>`
+  },
+  {
+    title: 'إدارة الطاولات (للمطاعم والمقاهي)',
+    description: 'تصميم مخطط المطعم ونقل الطلبات بين الطاولات، مع دعم طباعة الطلبات في المطبخ.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>`
+  },
+  {
+    title: 'برامج الولاء والمكافآت',
+    description: 'قدم لعملائك بطاقات هدايا، نقاط مكافآت، وخصومات مخصصة لتحفيزهم على العودة والشراء مجدداً.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>`
+  },
+  {
+    title: 'تعدد طرق الدفع',
+    description: 'اسمح للعميل بالدفع نقداً، بالبطاقة، عبر محافظ إلكترونية، أو دمج طرق دفع متعددة لنفس الفاتورة (Split Payment).',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>`
+  }
+];
+
+const useCases = [
+  'محلات التجزئة، السوبر ماركت والصيدليات التي تحتاج لسرعة في إصدار الفواتير.',
+  'المطاعم والمقاهي التي تتطلب إدارة للطاولات والمطابخ وتعدد الخيارات.',
+  'المتاجر التي تعتمد على برامج ولاء العملاء وتعمل بفروع متعددة.'
+];
+---
+
+<SolutionLayout
+  lang={lang}
+  slug="pos"
+  title={`وحدة نقاط البيع (POS) | ${t.site.name}`}
+  metaDescription="واجهة نقاط بيع سريعة وسهلة للمحلات والمطاعم، تعمل دون اتصال بالإنترنت وترتبط مباشرة بالمخزون."
+  moduleName={t.nav.modules.pos}
+  tagline="نقاط بيع ذكية، سريعة، وموثوقة"
+  overview="صُممت واجهة نقاط البيع (POS) لتكون سهلة الاستخدام وتعمل على أي جهاز (آيباد، حاسوب، جهاز لوحي). تضمن سرعة خدمة العملاء حتى في أوقات الذروة، وتتكامل تماماً مع المخزون والمحاسبة بحيث تنعكس كل عملية بيع في تقاريرك لحظياً."
+  features={features}
+  useCases={useCases}
+  targetAudience="أصحاب المتاجر، مدراء الفروع، وموظفي الكاشير."
+  iconSvg={iconSvg}
+/>

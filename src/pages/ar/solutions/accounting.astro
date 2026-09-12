@@ -1,0 +1,66 @@
+---
+/**
+ * ar/solutions/accounting.astro
+ */
+
+import SolutionLayout from '../../../layouts/SolutionLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`;
+
+const features = [
+  {
+    title: 'الفوترة الإلكترونية',
+    description: 'دعم كامل لمتطلبات هيئة الزكاة والضريبة والجمارك (ZATCA) في المملكة العربية السعودية، للمرحلتين الأولى والثانية.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+  },
+  {
+    title: 'القيود اليومية الآلية',
+    description: 'يتم إنشاء القيود المحاسبية تلقائياً عند أي حركة مبيعات، مشتريات أو تحويل مخزون لضمان الدقة وتوفير الوقت.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>`
+  },
+  {
+    title: 'شجرة حسابات مرنة',
+    description: 'تخصيص شجرة الحسابات والدليل المحاسبي ليتناسب مع هيكل شركتك مهما كان حجمها أو طبيعة نشاطها.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>`
+  },
+  {
+    title: 'إدارة الأصول الثابتة',
+    description: 'حساب الإهلاكات بشكل آلي وتتبع قيمة الأصول طوال فترة استخدامها حتى الاستبعاد أو البيع.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`
+  },
+  {
+    title: 'المطابقات البنكية',
+    description: 'استيراد كشوفات الحساب البنكية ومطابقتها مع القيود المسجلة في النظام بسهولة واكتشاف الفروقات بسرعة.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>`
+  },
+  {
+    title: 'تقارير مالية فورية',
+    description: 'استخراج الميزانية العمومية، قائمة الدخل، كشف الحساب والتدفقات النقدية بضغطة زر وفي أي وقت.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`
+  }
+];
+
+const useCases = [
+  'الشركات التي تبحث عن بديل أقوى من برامج المحاسبة التقليدية البسيطة.',
+  'الشركات متعددة الفروع أو الشركات القابضة التي تحتاج إلى قوائم مالية مجمعة.',
+  'المؤسسات التي ترغب في أتمتة القيود وتقليل الأخطاء البشرية الناتجة عن الإدخال المزدوج.'
+];
+---
+
+<SolutionLayout
+  lang={lang}
+  slug="accounting"
+  title={`وحدة المحاسبة والمالية | ${t.site.name}`}
+  metaDescription="إدارة محاسبية متكاملة تدعم الفوترة الإلكترونية، الأصول، المطابقات البنكية والتقارير المالية المتقدمة."
+  moduleName={t.nav.modules.accounting}
+  tagline="محاسبة ذكية، دقيقة، ومطابقة للوائح المحلية"
+  overview="تمتع بمرونة وسهولة غير مسبوقة في إدارة الحسابات المالية لشركتك. ترتبط وحدة المحاسبة بشكل كامل مع المبيعات والمشتريات والمخزون، مما يعني أنك لن تحتاج لإدخال البيانات مرتين أبداً. كل حركة تنعكس فوراً في الدفاتر المحاسبية والتقارير."
+  features={features}
+  useCases={useCases}
+  targetAudience="المدراء الماليون، المحاسبون، وأصحاب الأعمال."
+  iconSvg={iconSvg}
+/>

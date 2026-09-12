@@ -1,0 +1,107 @@
+---
+/**
+ * ar/solutions/index.astro — All Modules overview page.
+ */
+
+import PageLayout from '../../../layouts/PageLayout.astro';
+import ModuleCard from '../../../components/ModuleCard.astro';
+import CTABanner  from '../../../components/CTABanner.astro';
+import { getT }   from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+const base = `/${lang}`;
+
+// Reuse SVGs from homepage for consistency
+const SVG_ACCOUNTING = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`;
+const SVG_SALES      = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`;
+const SVG_PURCHASE   = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`;
+const SVG_INVENTORY  = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`;
+const SVG_POS        = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
+const SVG_HR         = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`;
+const SVG_MFG        = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>`;
+const SVG_PROJECTS   = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>`;
+const SVG_REPORTING  = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>`;
+
+const allModules = [
+  {
+    name: t.nav.modules.accounting,
+    description: 'إدارة متكاملة للحسابات العامة، الأصول، القيود اليومية، وإصدار الفواتير المتوافقة مع متطلبات هيئة الزكاة والضريبة.',
+    href: `${base}/solutions/accounting`,
+    iconSvg: SVG_ACCOUNTING
+  },
+  {
+    name: t.nav.modules.sales,
+    description: 'متابعة عروض الأسعار، طلبات البيع، وإدارة علاقات العملاء بكل سهولة لتحقيق أعلى معدلات الإغلاق.',
+    href: `${base}/solutions/sales`,
+    iconSvg: SVG_SALES
+  },
+  {
+    name: t.nav.modules.purchase,
+    description: 'أتمتة أوامر الشراء، متابعة الموردين، وإدارة المناقصات لضمان أفضل الأسعار وتوافر المخزون.',
+    href: `${base}/solutions/purchase`,
+    iconSvg: SVG_PURCHASE
+  },
+  {
+    name: t.nav.modules.inventory,
+    description: 'مراقبة حركة المخزون، إدارة المستودعات المتعددة، وتقييم المخزون بدقة تامة وبشكل لحظي.',
+    href: `${base}/solutions/inventory`,
+    iconSvg: SVG_INVENTORY
+  },
+  {
+    name: t.nav.modules.pos,
+    description: 'واجهة سريعة وسهلة الاستخدام لإدارة نقاط البيع، متصلة مباشرة بالمخزون والمحاسبة وتعمل حتى عند انقطاع الإنترنت.',
+    href: `${base}/solutions/pos`,
+    iconSvg: SVG_POS
+  },
+  {
+    name: t.nav.modules.hr,
+    description: 'أتمتة الحضور والانصراف، إدارة الرواتب، وتتبع الإجازات لضمان رضا الموظفين وكفاءة الإدارة.',
+    href: `${base}/solutions/hr`,
+    iconSvg: SVG_HR
+  },
+  {
+    name: t.nav.modules.manufacturing,
+    description: 'تخطيط الإنتاج، جداول التصنيع، وإدارة فواتير المواد (BOM) لضمان أعلى جودة في خطوط الإنتاج.',
+    href: `${base}/solutions/manufacturing`,
+    iconSvg: SVG_MFG
+  },
+  {
+    name: t.nav.modules.projects,
+    description: 'تتبع المهام، تسجيل أوقات العمل، وإدارة ميزانيات المشاريع وتكاليفها بكفاءة عالية.',
+    href: `${base}/solutions/projects`,
+    iconSvg: SVG_PROJECTS
+  },
+  {
+    name: t.nav.modules.reporting,
+    description: 'لوحات قياس ذكية وتقارير تحليلية مخصصة تمنحك رؤية شاملة لأداء أعمالك وتسهل اتخاذ القرارات.',
+    href: `${base}/solutions/reporting`,
+    iconSvg: SVG_REPORTING
+  }
+];
+---
+
+<PageLayout
+  title={t.nav.solutions}
+  description="تعرف على جميع وحدات نظام أودو ERP التي تغطي كافة احتياجات شركتك من مبيعات، مخزون، ومحاسبة."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">حلول متكاملة تغطي كافة أعمالك</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        اكتشف كيف يمكن لكل وحدة من وحدات النظام أن تطور أداء قسمك وتزيد من كفاءة العمل.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {allModules.map((m, i) => <ModuleCard {...m} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner lang={lang} />
+</PageLayout>

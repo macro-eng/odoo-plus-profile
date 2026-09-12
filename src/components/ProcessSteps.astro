@@ -1,0 +1,50 @@
+---
+/**
+ * ProcessSteps.astro — Numbered vertical implementation steps list.
+ * Used on How It Works page and homepage.
+ */
+
+export interface ProcessStep {
+  title:  string;
+  body:   string;
+  badge?: string; // optional time estimate e.g. "1-2 أسابيع"
+}
+
+export interface Props {
+  steps: ProcessStep[];
+  lang?: string;
+}
+const { steps, lang = 'ar' } = Astro.props;
+---
+
+<ol class="relative space-y-0" aria-label={lang === 'ar' ? 'خطوات التنفيذ' : 'Implementation steps'}>
+  <!-- Vertical connecting line -->
+  <div
+    class="absolute start-6 top-8 bottom-8 w-px bg-surface-border"
+    aria-hidden="true"
+  />
+
+  {steps.map((step, i) => (
+    <li class="relative flex gap-6 pb-10 last:pb-0 animate-fade-in" style={`animation-delay: ${i * 100}ms`}>
+      <!-- Step number bubble -->
+      <div
+        class="w-12 h-12 rounded-full bg-brand-gradient flex items-center justify-center
+               text-white font-bold text-sm shadow-brand flex-shrink-0 z-10"
+        aria-hidden="true"
+      >
+        {i + 1}
+      </div>
+
+      <!-- Content -->
+      <div class="pt-2 flex-1">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+          <h3 class="font-semibold text-content">{step.title}</h3>
+          {step.badge && (
+            <span class="badge text-xs">{step.badge}</span>
+          )}
+        </div>
+        <p class="text-content-secondary text-sm leading-relaxed">{step.body}</p>
+      </div>
+    </li>
+  ))}
+</ol>

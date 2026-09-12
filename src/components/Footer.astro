@@ -1,0 +1,142 @@
+---
+/**
+ * Footer.astro — Site footer with 4-column link grid + contact + legal.
+ */
+
+import type { Locale } from '../i18n/types';
+import { getT, resolveCopyright } from '../i18n';
+
+export interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t   = getT(lang);
+const ft  = t.footer;
+const base = `/${lang}`;
+const year = resolveCopyright(ft.copyright);
+---
+
+<footer class="bg-surface border-t border-surface-border mt-auto" role="contentinfo">
+  <!-- ── Main grid ─────────────────────────────────────────── -->
+  <div class="container-lg section py-16">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-12">
+
+      <!-- Brand col (2/5) -->
+      <div class="md:col-span-2 space-y-4">
+        <a href={base} class="inline-flex items-center gap-3 group" aria-label="أودو ERP">
+          <svg class="w-10 h-10" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect width="36" height="36" rx="8" fill="#714B67"/>
+            <circle cx="10" cy="10" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="18" cy="10" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="26" cy="10" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="10" cy="18" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="18" cy="18" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="26" cy="18" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="10" cy="26" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="18" cy="26" r="2.5" fill="white" opacity="0.9"/>
+            <circle cx="26" cy="26" r="2.5" fill="white" opacity="0.9"/>
+          </svg>
+          <span class="font-bold text-xl text-content group-hover:text-brand-400 transition-colors">
+            أودو ERP {/* [BRAND_NAME] */}
+          </span>
+        </a>
+
+        <p class="text-content-secondary text-sm leading-relaxed max-w-xs">
+          {ft.description}
+        </p>
+
+        <!-- Built-on badge -->
+        <span class="badge">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+          </svg>
+          {ft.builtWith}
+        </span>
+
+        <!-- Contact links -->
+        <div class="space-y-2 pt-2">
+          <a
+            href={`mailto:${ft.contact.email}`}
+            class="flex items-center gap-2 text-sm text-content-muted hover:text-brand-400 transition-colors"
+          >
+            <svg class="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+            </svg>
+            {ft.contact.email}
+          </a>
+          <a
+            href={`https://wa.me/${ft.contact.whatsapp}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-2 text-sm text-content-muted hover:text-brand-400 transition-colors"
+          >
+            <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.558 4.117 1.535 5.845L0 24l6.335-1.652A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.818 9.818 0 01-5.013-1.374l-.36-.214-3.729.974.998-3.622-.235-.373A9.818 9.818 0 1112 21.818z"/>
+            </svg>
+            {ft.contact.whatsappDisplay}
+          </a>
+        </div>
+      </div>
+
+      <!-- Solutions col -->
+      <div>
+        <h3 class="text-sm font-semibold text-content mb-4">{ft.columns.solutions}</h3>
+        <ul class="space-y-2" role="list">
+          {(Object.entries(t.nav.modules) as [string, string][]).map(([slug, label]) => (
+            <li>
+              <a href={`${base}/solutions/${slug}`} class="text-sm text-content-muted hover:text-content transition-colors">
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Industries col -->
+      <div>
+        <h3 class="text-sm font-semibold text-content mb-4">{ft.columns.industries}</h3>
+        <ul class="space-y-2" role="list">
+          <li><a href={`${base}/industries/retail`}       class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.retail}</a></li>
+          <li><a href={`${base}/industries/trading`}      class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.trading}</a></li>
+          <li><a href={`${base}/industries/hotels`}       class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.hotels}</a></li>
+          <li><a href={`${base}/industries/services`}     class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.services}</a></li>
+          <li><a href={`${base}/industries/multi-branch`} class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.multiBranch}</a></li>
+        </ul>
+      </div>
+
+      <!-- Company + Legal col -->
+      <div class="space-y-6">
+        <div>
+          <h3 class="text-sm font-semibold text-content mb-4">{ft.columns.company}</h3>
+          <ul class="space-y-2" role="list">
+            <li><a href={`${base}/about`}        class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.about}</a></li>
+            <li><a href={`${base}/why-us`}       class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.whyUs}</a></li>
+            <li><a href={`${base}/how-it-works`} class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.howItWorks}</a></li>
+            <li><a href={`${base}/comparison`}   class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.comparison}</a></li>
+            <li><a href={`${base}/faq`}          class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.faq}</a></li>
+            <li><a href={`${base}/contact`}      class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.contact}</a></li>
+            <li><a href={`${base}/demo`}         class="text-sm text-brand-400 hover:text-brand-300 font-medium transition-colors">{ft.links.demo}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-sm font-semibold text-content mb-4">{ft.columns.legal}</h3>
+          <ul class="space-y-2" role="list">
+            <li><a href={`${base}/privacy`} class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.privacy}</a></li>
+            <li><a href={`${base}/terms`}   class="text-sm text-content-muted hover:text-content transition-colors">{ft.links.terms}</a></li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ── Bottom bar ─────────────────────────────────────────── -->
+  <div class="border-t border-surface-border">
+    <div class="container-lg py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-content-muted">
+      <p>{year}</p>
+      <p class="flex items-center gap-1.5">
+        {lang === 'ar' ? 'مبني بواسطة فريق متخصص على' : 'Built on'}
+        <span class="font-semibold text-content-secondary">Odoo Community 19</span>
+      </p>
+    </div>
+  </div>
+</footer>

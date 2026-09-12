@@ -1,0 +1,169 @@
+---
+/**
+ * IndustryLayout.astro
+ * Reusable layout for all 5 industry pages
+ * (Retail, Trading, Hotels, Services, Multi-branch).
+ */
+
+import PageLayout from './PageLayout.astro';
+import CTABanner  from '../components/CTABanner.astro';
+import type { Locale } from '../i18n/types';
+import { getT }  from '../i18n';
+
+export interface Challenge {
+  title:       string;
+  description: string;
+}
+
+export interface IndustryModule {
+  name: string;
+  slug: string;
+}
+
+export interface Props {
+  lang:           Locale;
+  title:          string;
+  metaDescription:string;
+  industryName:   string;
+  tagline:        string;
+  overview:       string;
+  challenges:     Challenge[];
+  solutions:      string[];          // how the ERP addresses challenges
+  recommendedModules: IndustryModule[];
+  iconSvg:        string;
+}
+
+const {
+  lang,
+  title,
+  metaDescription,
+  industryName,
+  tagline,
+  overview,
+  challenges,
+  solutions,
+  recommendedModules,
+  iconSvg,
+} = Astro.props;
+
+const t = getT(lang);
+const industriesPath = `/${lang}/industries`;
+// Module link helper
+const moduleHref = (slug: string) => `/${lang}/solutions/${slug}`;
+---
+
+<PageLayout title={title} description={metaDescription} lang={lang}>
+  <!-- ── Breadcrumb ───────────────────────────────────────── -->
+  <nav aria-label={lang === 'ar' ? 'مسار التنقل' : 'Breadcrumb'} class="border-b border-surface-border">
+    <div class="container section-sm py-3 flex items-center gap-2 text-sm text-content-muted">
+      <a href={`/${lang}`} class="hover:text-content transition-colors">
+        {lang === 'ar' ? 'الرئيسية' : 'Home'}
+      </a>
+      <span class="opacity-40">›</span>
+      <a href={industriesPath} class="hover:text-content transition-colors">
+        {t.nav.industries}
+      </a>
+      <span class="opacity-40">›</span>
+      <span class="text-content">{industryName}</span>
+    </div>
+  </nav>
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="section bg-hero-gradient">
+    <div class="container">
+      <div class="max-w-3xl">
+        <div class="icon-box icon-box-lg mb-6" aria-hidden="true" set:html={iconSvg} />
+        <span class="section-label">{t.nav.industries}</span>
+        <h1 class="text-4xl md:text-5xl font-bold text-content mb-4">{industryName}</h1>
+        <p class="text-xl text-brand-300 font-medium mb-4">{tagline}</p>
+        <p class="section-body max-w-2xl">{overview}</p>
+        <div class="flex flex-wrap gap-4 mt-8">
+          <a href={`/${lang}/demo`}    class="btn btn-primary btn-lg">{t.common.requestDemoFree}</a>
+          <a href={`/${lang}/contact`} class="btn btn-secondary btn-lg">{t.common.contactUs}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Challenges ────────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label">{lang === 'ar' ? 'التحديات' : 'Challenges'}</span>
+      <h2 class="section-title">
+        {lang === 'ar' ? `تحديات قطاع ${industryName}` : `${industryName} Industry Challenges`}
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+        {challenges.map((c, i) => (
+          <article class="card p-6 animate-slide-up" style={`animation-delay: ${i * 80}ms`}>
+            <div class="flex items-start gap-4">
+              <span class="mt-1 w-8 h-8 rounded-lg bg-brand-500/15 flex-shrink-0 flex items-center justify-center text-brand-400 font-bold text-sm">
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="font-semibold text-content mb-1">{c.title}</h3>
+                <p class="text-content-secondary text-sm leading-relaxed">{c.description}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Solutions ─────────────────────────────────────────── -->
+  <section class="section bg-surface/40">
+    <div class="container-sm">
+      <span class="section-label">{lang === 'ar' ? 'كيف نساعدك' : 'How We Help'}</span>
+      <h2 class="section-title">{lang === 'ar' ? 'ماذا يقدم لك النظام؟' : 'What the System Delivers'}</h2>
+      <ul class="space-y-4 mt-8" role="list">
+        {solutions.map((s) => (
+          <li class="flex items-start gap-3">
+            <span class="mt-1 w-5 h-5 rounded-full bg-brand-500/20 flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+              <svg class="w-3 h-3 text-brand-400" viewBox="0 0 12 12" fill="none">
+                <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="text-content-secondary">{s}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── Recommended Modules ───────────────────────────────── -->
+  {recommendedModules.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <span class="section-label">{lang === 'ar' ? 'الوحدات الموصى بها' : 'Recommended Modules'}</span>
+        <h2 class="section-title">
+          {lang === 'ar' ? 'وحدات النظام المناسبة لهذا القطاع' : 'Modules Suited for This Industry'}
+        </h2>
+        <div class="flex flex-wrap gap-3 mt-8">
+          {recommendedModules.map((m) => (
+            <a
+              href={moduleHref(m.slug)}
+              class="card px-5 py-3 text-sm font-medium text-content-secondary hover:text-brand-400 hover:border-brand-500/40 transition-all"
+            >
+              {m.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ── Back link ─────────────────────────────────────────── -->
+  <div class="container section-sm">
+    <a
+      href={industriesPath}
+      class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 transition-colors text-sm font-medium"
+    >
+      <svg class="w-4 h-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      {t.common.backToIndustries}
+    </a>
+  </div>
+
+  <CTABanner lang={lang} />
+</PageLayout>

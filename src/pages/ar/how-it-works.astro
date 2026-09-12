@@ -1,0 +1,69 @@
+---
+/**
+ * ar/how-it-works.astro — How it works page.
+ */
+
+import PageLayout    from '../../layouts/PageLayout.astro';
+import ProcessSteps  from '../../components/ProcessSteps.astro';
+import CTABanner     from '../../components/CTABanner.astro';
+
+const lang = 'ar';
+
+const steps = [
+  {
+    title: 'مرحلة الاكتشاف (أسبوع 1)',
+    body: 'نجتمع بفريق الإدارة والتشغيل لفهم طبيعة عملكم بشكل عميق. نجمع متطلبات كل قسم (مبيعات، مخزون، موارد بشرية، محاسبة) ونحدد الفجوات التي يواجهها النظام الحالي.',
+    badge: '1 أسبوع'
+  },
+  {
+    title: 'تخطيط وتصميم النظام (أسبوع 2)',
+    body: 'بناءً على متطلباتكم، نقوم بتصميم دورة العمل على نظام Odoo وتحديد الوحدات المطلوبة والتخصيصات البرمجية الإضافية لضمان انسجام النظام مع عملياتكم بنسبة 100%.',
+    badge: '1 أسبوع'
+  },
+  {
+    title: 'التهيئة والتخصيص (أسبوع 3 - 4)',
+    body: 'نقوم بتهيئة السيرفرات السحابية وإعداد النظام. نقوم بإنشاء الحسابات، صلاحيات المستخدمين، شجرة الحسابات، وتخصيص الفواتير والتقارير لتتوافق مع هويتكم ومتطلبات الزكاة والدخل.',
+    badge: '2 أسبوع'
+  },
+  {
+    title: 'نقل البيانات (أسبوع 5)',
+    body: 'نساعدكم في تجهيز ونقل بياناتكم السابقة من برامجكم القديمة أو ملفات الإكسل (الأرصدة الافتتاحية، بيانات العملاء، الموردين، والمخزون) بدقة عالية لضمان استمرارية العمل.',
+    badge: '1 أسبوع'
+  },
+  {
+    title: 'التدريب الشامل (أسبوع 6)',
+    body: 'نعقد ورش عمل تدريبية لكل قسم على حدة للتأكد من أن جميع الموظفين قادرون على استخدام النظام بكفاءة وسهولة تامة قبل موعد الإطلاق الفعلي.',
+    badge: '1 أسبوع'
+  },
+  {
+    title: 'الإطلاق (Go-Live)',
+    body: 'نباشر العمل الفعلي على النظام مع تواجد فريقنا كدعم مستمر لمعالجة أي عقبات فورية والتأكد من سير العمليات بانسيابية.',
+    badge: 'مستمر'
+  }
+];
+---
+
+<PageLayout
+  title="كيف نعمل"
+  description="تعرف على خطة التنفيذ المنهجية لضمان انتقال سلس وآمن لأعمالك إلى نظامنا المتكامل."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">كيف نعمل؟</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        رحلة منظمة ومدروسة لضمان نجاح التحول الرقمي في شركتك بدون انقطاع في العمليات.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm">
+      <div class="bg-surface-card p-6 md:p-10 rounded-2xl border border-surface-border shadow-card">
+        <ProcessSteps lang={lang} steps={steps} />
+      </div>
+    </div>
+  </section>
+
+  <CTABanner lang={lang} />
+</PageLayout>

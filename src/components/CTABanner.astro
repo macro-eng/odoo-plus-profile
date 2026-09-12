@@ -1,0 +1,45 @@
+---
+/**
+ * CTABanner.astro — Reusable conversion banner used at the bottom of most pages.
+ */
+import type { Locale } from '../i18n/types';
+import { getT }        from '../i18n';
+
+export interface Props { lang: Locale; }
+const { lang } = Astro.props;
+const t = getT(lang);
+const base = `/${lang}`;
+---
+
+<section
+  class="section relative overflow-hidden"
+  aria-label={lang === 'ar' ? 'قسم الدعوة للعمل' : 'Call to action'}
+>
+  <!-- Brand gradient background -->
+  <div class="absolute inset-0 bg-brand-gradient opacity-10 pointer-events-none" aria-hidden="true"/>
+  <div class="absolute inset-0 bg-dot-pattern opacity-30 pointer-events-none" aria-hidden="true"/>
+
+  <div class="container-sm relative z-10 text-center">
+    <span class="section-label">
+      {lang === 'ar' ? 'ابدأ رحلتك' : 'Get Started'}
+    </span>
+    <h2 class="section-title text-4xl">
+      {lang === 'ar'
+        ? 'هل أنت مستعد لتطوير إدارة أعمالك؟'
+        : 'Ready to Transform Your Business Operations?'}
+    </h2>
+    <p class="section-body max-w-xl mx-auto mb-10">
+      {lang === 'ar'
+        ? 'تواصل معنا اليوم لتحديد موعد عرض تجريبي مجاني ومعرفة كيف يمكن للنظام أن يتوافق مع احتياجات أعمالك.'
+        : 'Contact us today to schedule a free demo and discover how the system can be tailored to your business needs.'}
+    </p>
+    <div class="flex flex-wrap justify-center gap-4">
+      <a id="cta-banner-demo" href={`${base}/demo`}    class="btn btn-primary btn-lg shadow-brand">
+        {t.common.requestDemoFree}
+      </a>
+      <a id="cta-banner-contact" href={`${base}/contact`} class="btn btn-secondary btn-lg">
+        {t.common.contactUs}
+      </a>
+    </div>
+  </div>
+</section>

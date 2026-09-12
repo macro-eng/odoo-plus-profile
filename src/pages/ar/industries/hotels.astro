@@ -1,0 +1,59 @@
+---
+/**
+ * ar/industries/hotels.astro
+ */
+
+import IndustryLayout from '../../../layouts/IndustryLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`;
+
+const challenges = [
+  {
+    title: 'أنظمة مفصلة غير مترابطة',
+    description: 'استخدام برنامج لحجوزات الغرف، وآخر للمطاعم (POS)، وثالث للمحاسبة مما يعيق الرؤية الشاملة للإيرادات.'
+  },
+  {
+    title: 'تأخير في معالجة طلبات النزلاء',
+    description: 'غياب الربط بين قسم الاستقبال والمطعم وخدمة الغرف.'
+  },
+  {
+    title: 'صعوبة استخراج فواتير مجمعة',
+    description: 'عدم القدرة على دمج فاتورة إقامة النزيل مع فاتورة المطعم وخدمات الغسيل في فاتورة ضريبية واحدة بسهولة.'
+  },
+  {
+    title: 'إدارة المخزون الفندقي',
+    description: 'صعوبة تتبع استهلاك مواد التنظيف والضيافة والمواد الغذائية الخاصة بالمطعم بشكل مركزي.'
+  }
+];
+
+const solutions = [
+  'نظام موحد يجمع إدارة الحجوزات، المطاعم (POS)، والمحاسبة.',
+  'إمكانية ترحيل حساب فاتورة المطعم إلى غرفة النزيل ليتم دفعها عند المغادرة (Check-out).',
+  'إصدار فواتير ضريبية مجمعة تشمل كافة الخدمات المقدمة للنزيل وتتوافق مع الفوترة الإلكترونية.',
+  'مراقبة دقيقة لمخزون المستلزمات والمواد الغذائية للحد من الهدر.'
+];
+
+const recommendedModules = [
+  { name: t.nav.modules.pos, slug: 'pos' },
+  { name: t.nav.modules.accounting, slug: 'accounting' },
+  { name: t.nav.modules.hr, slug: 'hr' },
+  { name: t.nav.modules.inventory, slug: 'inventory' }
+];
+---
+
+<IndustryLayout
+  lang={lang}
+  title={`قطاع الفنادق والضيافة | ${t.site.name}`}
+  metaDescription="نظام متكامل لإدارة الفنادق يربط الحجوزات، مطاعم الفندق، المحاسبة وإدارة المخزون في بيئة واحدة."
+  industryName={t.nav.industryMenu.hotels}
+  tagline="تجربة استثنائية لنزلائك وإدارة مريحة لفريقك"
+  overview="في قطاع الضيافة، تعتبر السرعة والتكامل مفتاح رضا النزيل. يوفر نظامنا بيئة موحدة تتيح لموظفي الاستقبال، المطعم، والمحاسبة العمل على نفس المنصة، مما يسهل تقديم خدمات الغرف ودمج الفواتير دون أخطاء."
+  challenges={challenges}
+  solutions={solutions}
+  recommendedModules={recommendedModules}
+  iconSvg={iconSvg}
+/>

@@ -1,0 +1,59 @@
+---
+/**
+ * ar/industries/multi-branch.astro
+ */
+
+import IndustryLayout from '../../../layouts/IndustryLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`; // Using a building icon
+
+const challenges = [
+  {
+    title: 'قوائم مالية مجمعة (Consolidated Reports)',
+    description: 'الاضطرار لاستخراج تقارير مالية منفصلة لكل فرع وتجميعها يدوياً على إكسل يستغرق أسابيع ويعرض البيانات للخطأ.'
+  },
+  {
+    title: 'القيود المتبادلة بين الفروع (Inter-company Transactions)',
+    description: 'صعوبة تسجيل التسويات المحاسبية عند نقل بضائع أو أموال بين الفروع أو الشركات الشقيقة.'
+  },
+  {
+    title: 'توحيد بيانات العملاء والموردين',
+    description: 'تكرار بيانات العميل نفسه في كل فرع بشكل مستقل مما يمنع معرفة حجم التعامل الكلي معه.'
+  },
+  {
+    title: 'صلاحيات الاستخدام المعقدة',
+    description: 'صعوبة تحديد ما يمكن لموظف في فرع معين أن يراه، مقابل صلاحيات الإدارة العليا التي تحتاج لرؤية كل شيء.'
+  }
+];
+
+const solutions = [
+  'هيكلة هرمية للشركات تتيح استخراج قوائم مالية لكل فرع على حدة، أو قائمة مجمعة للشركة الأم بضغطة زر.',
+  'أتمتة القيود المتبادلة (Inter-company)؛ عند إصدار فاتورة مبيعات من الشركة أ للشركة ب، يقوم النظام بإنشاء فاتورة مشتريات في الشركة ب تلقائياً.',
+  'قاعدة بيانات مركزية للعملاء تمكّن من تطبيق سقف ائتماني موحد للعميل على مستوى المجموعة.',
+  'نظام صلاحيات متقدم يضمن أمن البيانات ويحصر رؤية كل مستخدم لبيانات فرعه فقط.'
+];
+
+const recommendedModules = [
+  { name: t.nav.modules.accounting, slug: 'accounting' },
+  { name: t.nav.modules.reporting, slug: 'reporting' },
+  { name: t.nav.modules.inventory, slug: 'inventory' },
+  { name: t.nav.modules.hr, slug: 'hr' }
+];
+---
+
+<IndustryLayout
+  lang={lang}
+  title={`تعدد الفروع والشركات | ${t.site.name}`}
+  metaDescription="إدارة الشركات القابضة وتعدد الفروع بيسر. قوائم مالية مجمعة، قيود متبادلة آلية، وصلاحيات دقيقة لكل فرع."
+  industryName={t.nav.industryMenu.multiBranch}
+  tagline="رؤية شاملة وتحكم مركزي"
+  overview="صُمم النظام ليدعم الشركات التي تمتلك فروعاً متعددة أو مجموعة شركات (Holding Company) تحت مظلة واحدة. تتيح لك ميزة تعدد الشركات إدارة المحاسبة والمخزون والمبيعات لكل كيان بشكل مستقل، مع توفير لوحات تحكم للإدارة العليا تدمج هذه البيانات للحصول على رؤية استراتيجية واضحة."
+  challenges={challenges}
+  solutions={solutions}
+  recommendedModules={recommendedModules}
+  iconSvg={iconSvg}
+/>

@@ -1,0 +1,67 @@
+---
+/**
+ * ar/why-us.astro — Why Us page.
+ */
+
+import PageLayout   from '../../layouts/PageLayout.astro';
+import FeatureGrid  from '../../components/FeatureGrid.astro';
+import CTABanner    from '../../components/CTABanner.astro';
+
+const lang = 'ar';
+
+const features = [
+  {
+    title: 'لا رسوم على التراخيص لكل مستخدم',
+    body: 'على عكس الأنظمة الأخرى التي تفرض رسوماً متزايدة مع نمو فريقك، نظامنا يوفر عدداً غير محدود من المستخدمين بتكلفة ثابتة ومناسبة.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`
+  },
+  {
+    title: 'تخصيص كامل بدون قيود',
+    body: 'لأننا نعتمد على الكود المفتوح المصدر، يمكننا تخصيص أي شاشة، إضافة أي تقرير، أو تعديل دورة العمل لتتطابق تماماً مع ما تحتاجه شركتك.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`
+  },
+  {
+    title: 'متوافق مع الأنظمة المحلية (الزكاة والدخل)',
+    body: 'النظام مهيأ بالكامل للعمل وفق المعايير المحاسبية المعتمدة في المملكة العربية السعودية، ويدعم متطلبات الفوترة الإلكترونية بمرحلتيها.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+  },
+  {
+    title: 'بياناتك في أمان تام وملكية كاملة',
+    body: 'أنت تملك بياناتك بنسبة 100%. نوفر لك خيارات استضافة سحابية آمنة مع أخذ نسخ احتياطية دورية تضمن استمرارية عملك في كل الظروف.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`
+  },
+  {
+    title: 'دعم فني استثنائي وتدريب مستمر',
+    body: 'فريقنا متواجد للرد على استفساراتك وحل أي مشكلات تقنية بسرعة، بالإضافة إلى توفير تدريب شامل لموظفيك عند التطبيق.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`
+  },
+  {
+    title: 'نظام واحد مترابط لا يحتاج ربط خارجي',
+    body: 'بدلًا من الدفع مقابل عدة أنظمة وخدمات ربط (APIs) معقدة، نوفر لك منصة واحدة تغطي المبيعات، المخزون، المحاسبة، والموارد البشرية في بيئة واحدة.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>`
+  }
+];
+---
+
+<PageLayout
+  title="لماذا نحن؟"
+  description="تعرف على الميزات التنافسية التي تجعل نظامنا الخيار الأفضل لإدارة أعمالك."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">لماذا نحن؟</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        اكتشف القيم والمميزات التي تجعل منصتنا الحل الأمثل والمستدام لنمو شركتك بعيداً عن القيود التقليدية.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <FeatureGrid lang={lang} features={features} />
+    </div>
+  </section>
+
+  <CTABanner lang={lang} />
+</PageLayout>

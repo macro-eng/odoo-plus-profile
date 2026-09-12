@@ -1,0 +1,51 @@
+---
+/**
+ * ar/comparison.astro — Comparison page.
+ */
+
+import PageLayout       from '../../layouts/PageLayout.astro';
+import ComparisonTable  from '../../components/ComparisonTable.astro';
+import CTABanner        from '../../components/CTABanner.astro';
+
+const lang = 'ar';
+
+const comparisonRows = [
+  { feature: 'رسوم تراخيص للمستخدمين', ourSystem: 'مجاناً ومفتوح (غير محدود)', others: 'رسوم شهرية/سنوية لكل مستخدم' },
+  { feature: 'الفوترة الإلكترونية (هيئة الزكاة)', ourSystem: true, others: 'إضافة مدفوعة غالباً' },
+  { feature: 'استضافة البيانات', ourSystem: 'خوادم سحابية مخصصة بحماية تامة', others: 'سيرفرات مشتركة مع شركات أخرى' },
+  { feature: 'إمكانية التعديل والتخصيص برمجياً', ourSystem: true, others: false },
+  { feature: 'نظام محاسبة متكامل القيود والأصول', ourSystem: true, others: 'نظام مبيعات ومشتريات مبسط فقط' },
+  { feature: 'ملكية الكود والبيانات', ourSystem: 'ملك للعميل', others: 'ملك للشركة الموفرة' },
+  { feature: 'دعم إدارة الفروع والشركات المتعددة', ourSystem: true, others: 'يتطلب خططاً بأسعار مضاعفة' },
+  { feature: 'دعم فني وتدريب محلي', ourSystem: true, others: 'عبر نظام تذاكر بطيء' }
+];
+---
+
+<PageLayout
+  title="المقارنة"
+  description="قارن بين نظامنا لإدارة موارد المؤسسات (ERP) والأنظمة التقليدية السحابية واكتشف الفرق في التكلفة والملكية والتخصيص."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">قارن واعرف الفرق</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        اكتشف لماذا تختار الشركات منصتنا المفتوحة المصدر بدلاً من الأنظمة السحابية التقليدية باهظة التكاليف.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm">
+      <div class="bg-surface-card rounded-2xl border border-surface-border shadow-card overflow-hidden">
+        <ComparisonTable lang={lang} rows={comparisonRows} />
+      </div>
+      
+      <p class="text-center text-content-muted text-sm mt-6">
+        * المقارنة تستند إلى خطط الاشتراك النموذجية للبرامج المحاسبية وأنظمة تخطيط الموارد الشائعة.
+      </p>
+    </div>
+  </section>
+
+  <CTABanner lang={lang} />
+</PageLayout>

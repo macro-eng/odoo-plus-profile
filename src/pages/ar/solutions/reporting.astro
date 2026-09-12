@@ -1,0 +1,66 @@
+---
+/**
+ * ar/solutions/reporting.astro
+ */
+
+import SolutionLayout from '../../../layouts/SolutionLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"/></svg>`;
+
+const features = [
+  {
+    title: 'لوحات تحكم ذكية (Dashboards)',
+    description: 'شاشات قابلة للتخصيص تعرض مؤشرات الأداء الرئيسية (KPIs) بشكل مرئي وفوري لجميع إدارات الشركة.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`
+  },
+  {
+    title: 'تقارير مالية متقدمة',
+    description: 'إنشاء القوائم المالية، مراكز التكلفة، والموازنات التقديرية بشكل حي وبدون الحاجة لترحيل يدوي معقد للبيانات.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`
+  },
+  {
+    title: 'تحليل المبيعات والمخزون',
+    description: 'تقارير تفصيلية لتحديد المنتجات الأكثر مبيعاً، العملاء الأعلى ربحية، وحجم البضائع الراكدة لاتخاذ قرارات تسويقية ذكية.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>`
+  },
+  {
+    title: 'التصدير إلى Excel/PDF',
+    description: 'بضغطة زر، يمكنك تصدير أي تقرير أو لوحة تحكم إلى تنسيق إكسل أو ملف PDF لمشاركته مع الإدارة العليا أو المستثمرين.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`
+  },
+  {
+    title: 'Pivot Views (جداول محورية)',
+    description: 'محرك تقارير مدمج يتيح لك بناء جداول محورية لتحليل البيانات من زوايا مختلفة بطريقة مشابهة تماماً لبرنامج إكسل.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>`
+  },
+  {
+    title: 'صلاحيات مخصصة للتقارير',
+    description: 'تأكد من أن كل موظف أو مدير يرى فقط التقارير والبيانات الخاصة بقسمه وفقاً لنظام صلاحيات دقيق وآمن.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`
+  }
+];
+
+const useCases = [
+  'الإدارة العليا التي تعتمد على مؤشرات الأداء الحية (Dashboards) لاتخاذ قرارات استراتيجية.',
+  'المدراء الماليون لإنشاء الميزانيات، القوائم المالية، وتقارير التدفق النقدي.',
+  'مدراء الأقسام (مبيعات، مخزون، موارد بشرية) لمراقبة أداء فرقهم اللحظي.'
+];
+---
+
+<SolutionLayout
+  lang={lang}
+  slug="reporting"
+  title={`وحدة التقارير المتقدمة | ${t.site.name}`}
+  metaDescription="استمتع بلوحات تحكم ذكية وتقارير مالية وتشغيلية لحظية لتتمكن من اتخاذ قرارات مبنية على البيانات."
+  moduleName={t.nav.modules.reporting}
+  tagline="بيانات واضحة، لقرارات حاسمة"
+  overview="توقف عن الانتظار حتى نهاية الشهر لمعرفة أداء شركتك. تجمع وحدة التقارير المتقدمة البيانات من كافة الأقسام (المحاسبة، المبيعات، المشتريات، الموارد البشرية) وتقدمها في شاشات ورسوم بيانية تفاعلية سهلة القراءة. بياناتك جاهزة دائماً لاتخاذ القرار."
+  features={features}
+  useCases={useCases}
+  targetAudience="أصحاب الأعمال، المدراء التنفيذيون (CEOs)، والمدراء الماليون (CFOs)."
+  iconSvg={iconSvg}
+/>

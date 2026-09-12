@@ -1,0 +1,71 @@
+---
+/**
+ * ComparisonTable.astro — Feature comparison between Odoo ERP and generic solutions.
+ */
+
+export interface ComparisonRow {
+  feature: string;
+  ourSystem: boolean | string;
+  others: boolean | string;
+}
+
+export interface Props {
+  rows: ComparisonRow[];
+  lang?: string;
+}
+const { rows, lang = 'ar' } = Astro.props;
+
+const ourName = lang === 'ar' ? 'نظامنا' : 'Our System';
+const othersName = lang === 'ar' ? 'الأنظمة التقليدية' : 'Traditional Systems';
+---
+
+<div class="overflow-x-auto pb-4">
+  <table class="w-full text-sm text-start" aria-label={lang === 'ar' ? 'مقارنة الميزات' : 'Feature Comparison'}>
+    <thead class="text-xs text-content-muted uppercase bg-surface-card border-b border-surface-border">
+      <tr>
+        <th scope="col" class="px-6 py-4 font-semibold w-1/2">{lang === 'ar' ? 'الميزة' : 'Feature'}</th>
+        <th scope="col" class="px-6 py-4 font-semibold text-brand-400 bg-brand-500/10 w-1/4 rounded-t-lg">{ourName}</th>
+        <th scope="col" class="px-6 py-4 font-semibold w-1/4">{othersName}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((row, i) => (
+        <tr class="border-b border-surface-border/50 hover:bg-surface-hover/50 transition-colors">
+          <th scope="row" class="px-6 py-4 font-medium text-content whitespace-nowrap text-start">
+            {row.feature}
+          </th>
+          <td class="px-6 py-4 text-center bg-brand-500/5">
+            {typeof row.ourSystem === 'boolean' ? (
+              row.ourSystem ? (
+                <svg class="w-5 h-5 text-green-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              ) : (
+                <svg class="w-5 h-5 text-red-400/50 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              )
+            ) : (
+              <span class="text-content font-medium">{row.ourSystem}</span>
+            )}
+          </td>
+          <td class="px-6 py-4 text-center text-content-muted">
+            {typeof row.others === 'boolean' ? (
+              row.others ? (
+                <svg class="w-5 h-5 text-green-400/50 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+              ) : (
+                <svg class="w-5 h-5 text-red-400 mx-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+              )
+            ) : (
+              <span>{row.others}</span>
+            )}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

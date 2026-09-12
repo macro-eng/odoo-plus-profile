@@ -1,0 +1,54 @@
+---
+/**
+ * ar/terms.astro — Terms & Conditions.
+ */
+
+import PageLayout from '../../layouts/PageLayout.astro';
+const lang = 'ar';
+---
+
+<PageLayout
+  title="الشروط والأحكام"
+  description="اتفاقية الاستخدام والشروط الخاصة بخدماتنا وتراخيص النظام."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">الشروط والأحكام</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        يرجى قراءة هذه الشروط بعناية قبل استخدام خدماتنا.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm">
+      <div class="prose prose-invert prose-brand max-w-none text-content-secondary leading-relaxed space-y-6 card p-8 md:p-12">
+        <h2 class="text-2xl font-bold text-content mt-0">1. قبول الشروط</h2>
+        <p>
+          باستخدامك لموقعنا الإلكتروني وخدماتنا، فإنك توافق على الالتزام بهذه الشروط والأحكام بجميع بنودها. إذا كنت لا توافق على أي جزء منها، يرجى عدم استخدام موقعنا وخدماتنا.
+        </p>
+
+        <h2 class="text-2xl font-bold text-content">2. التراخيص والملكية الفكرية</h2>
+        <p>
+          نظامنا مبني على قاعدة <strong>Odoo Community 19</strong>، وهي خاضعة لترخيص مفتوح المصدر (LGPLv3). الوحدات والتخصيصات الإضافية التي نقوم ببرمجتها لشركتك قد تكون خاضعة لاتفاقيات ملكية فكرية خاصة يتم تحديدها في العقد المبرم بيننا. محتوى وتصميم هذا الموقع الإلكتروني هو ملك حصري لشركتنا.
+        </p>
+
+        <h2 class="text-2xl font-bold text-content">3. التزامات العميل</h2>
+        <p>
+          العميل مسؤول بشكل كامل عن صحة وقانونية البيانات التي يقوم بإدخالها إلى النظام بعد تسليمه، وعن الالتزام بقوانين هيئة الزكاة والضريبة والجمارك والجهات الحكومية الأخرى. نحن غير مسؤولين عن أي أخطاء ناتجة عن إدخال بيانات خاطئة أو إساءة استخدام النظام.
+        </p>
+
+        <h2 class="text-2xl font-bold text-content">4. حدود المسؤولية</h2>
+        <p>
+          نبذل قصارى جهدنا لضمان توفر الخدمة بنسبة 99.9%، ومع ذلك، نحن لا نتحمل المسؤولية عن أية أضرار غير مباشرة، أو فقدان للأرباح، أو توقف للأعمال ناتج عن أسباب خارجة عن إرادتنا (مثل انقطاع الإنترنت أو مشاكل مزودي الخدمات السحابية الخارجيين).
+        </p>
+        
+        <h2 class="text-2xl font-bold text-content">5. التعديلات</h2>
+        <p>
+          نحتفظ بالحق في تعديل أو تغيير هذه الشروط في أي وقت. سيتم نشر التغييرات على هذه الصفحة، ويعتبر استمرارك في استخدام خدماتنا بعد النشر موافقة منك على الشروط المعدلة.
+        </p>
+      </div>
+    </div>
+  </section>
+</PageLayout>

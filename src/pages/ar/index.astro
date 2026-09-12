@@ -1,0 +1,249 @@
+---
+/**
+ * ar/index.astro — Arabic Homepage.
+ */
+
+import PageLayout      from '../../layouts/PageLayout.astro';
+import Hero            from '../../components/Hero.astro';
+import TrustBar        from '../../components/TrustBar.astro';
+import ProblemSection  from '../../components/ProblemSection.astro';
+import ModuleCard      from '../../components/ModuleCard.astro';
+import IndustryCard    from '../../components/IndustryCard.astro';
+import ProcessSteps    from '../../components/ProcessSteps.astro';
+import FAQ             from '../../components/FAQ.astro';
+import CTABanner       from '../../components/CTABanner.astro';
+import { getT }        from '../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+const base = `/${lang}`;
+
+// ── Icons ────────────────────────────────────────────────────────
+const SVG_OPENSOURCE = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>`;
+const SVG_CLOUD      = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/></svg>`;
+const SVG_SECURITY   = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>`;
+const SVG_SUPPORT    = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"/></svg>`;
+
+const SVG_ACCOUNTING = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>`;
+const SVG_SALES      = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>`;
+const SVG_INVENTORY  = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>`;
+const SVG_HR         = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`;
+
+const SVG_RETAIL     = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>`;
+const SVG_TRADING    = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>`;
+const SVG_HOTELS     = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>`;
+
+// ── Content ──────────────────────────────────────────────────────
+const trustItems = [
+  { icon: SVG_OPENSOURCE, label: 'مبني على تقنيات مفتوحة المصدر' },
+  { icon: SVG_CLOUD,      label: 'نظام سحابي آمن وسريع' },
+  { icon: SVG_SECURITY,   label: 'حماية وتشفير للبيانات' },
+  { icon: SVG_SUPPORT,    label: 'دعم فني وتحديثات مستمرة' },
+];
+
+const problems = [
+  {
+    title: 'تشتت البيانات',
+    pain:  'استخدام برامج متعددة غير مترابطة للمحاسبة والمبيعات والمخزون مما يؤدي إلى تكرار إدخال البيانات وحدوث أخطاء.',
+    fix:   'نظام واحد متكامل يربط جميع الإدارات لضمان تحديث البيانات لحظياً وبدقة عالية.'
+  },
+  {
+    title: 'صعوبة استخراج التقارير',
+    pain:  'استغراق وقت طويل في تجميع البيانات وإعداد التقارير المالية والإدارية يدوياً في نهاية كل شهر.',
+    fix:   'تقارير ديناميكية ولحظية تتيح لك اتخاذ قرارات سريعة ومبنية على أرقام دقيقة.'
+  },
+  {
+    title: 'تكاليف مرتفعة لتراخيص المستخدمين',
+    pain:  'الأنظمة التقليدية تفرض رسوماً باهظة على كل مستخدم إضافي، مما يحد من نمو أعمالك.',
+    fix:   'عدد غير محدود من المستخدمين بدون رسوم إضافية، مما يمنحك الحرية في توسيع فريقك براحة تامة.'
+  }
+];
+
+const topModules = [
+  {
+    name: t.nav.modules.accounting,
+    description: 'إدارة متكاملة للحسابات العامة، الأصول، القيود اليومية، وإصدار الفواتير المتوافقة مع متطلبات هيئة الزكاة والضريبة.',
+    href: `${base}/solutions/accounting`,
+    iconSvg: SVG_ACCOUNTING
+  },
+  {
+    name: t.nav.modules.sales,
+    description: 'متابعة عروض الأسعار، طلبات البيع، وإدارة علاقات العملاء بكل سهولة لتحقيق أعلى معدلات الإغلاق.',
+    href: `${base}/solutions/sales`,
+    iconSvg: SVG_SALES
+  },
+  {
+    name: t.nav.modules.inventory,
+    description: 'مراقبة حركة المخزون، إدارة المستودعات المتعددة، وتقييم المخزون بدقة تامة وبشكل لحظي.',
+    href: `${base}/solutions/inventory`,
+    iconSvg: SVG_INVENTORY
+  },
+  {
+    name: t.nav.modules.hr,
+    description: 'أتمتة الحضور والانصراف، إدارة الرواتب، وتتبع الإجازات لضمان رضا الموظفين وكفاءة الإدارة.',
+    href: `${base}/solutions/hr`,
+    iconSvg: SVG_HR
+  }
+];
+
+const topIndustries = [
+  {
+    name: t.nav.industryMenu.retail,
+    description: 'نقاط بيع سريعة، إدارة الفروع المتعددة، ومزامنة المخزون في الوقت الفعلي.',
+    href: `${base}/industries/retail`,
+    iconSvg: SVG_RETAIL
+  },
+  {
+    name: t.nav.industryMenu.trading,
+    description: 'تتبع المشتريات والمبيعات الدولية، إدارة سلاسل الإمداد وتكاليف الشحن.',
+    href: `${base}/industries/trading`,
+    iconSvg: SVG_TRADING
+  },
+  {
+    name: t.nav.industryMenu.hotels,
+    description: 'حجوزات فندقية متصلة بنقاط البيع والمطاعم وإدارة الغرف والمحاسبة.',
+    href: `${base}/industries/hotels`,
+    iconSvg: SVG_HOTELS
+  }
+];
+
+const implementationSteps = [
+  {
+    title: 'التحليل والدراسة',
+    body:  'نجتمع معك لفهم احتياجاتك الدقيقة، وتحليل دورة العمل الحالية، وتحديد الفجوات التي سيعالجها النظام.',
+    badge: '1 أسبوع'
+  },
+  {
+    title: 'التجهيز والتهيئة',
+    body:  'نبدأ بتهيئة إعدادات النظام الأساسية، وضبط شجرة الحسابات، وصلاحيات المستخدمين لتناسب متطلبات شركتك.',
+    badge: '1-2 أسبوع'
+  },
+  {
+    title: 'نقل البيانات والتدريب',
+    body:  'نستورد أرصدتك وبياناتك الافتتاحية من أنظمتك السابقة، وندرب فريقك على استخدام النظام بكفاءة عالية.',
+    badge: '1 أسبوع'
+  },
+  {
+    title: 'الإطلاق والدعم',
+    body:  'يتم تشغيل النظام بشكل فعلي، مع توفير دعم فني متواصل لضمان استقرار العمليات وحل أي عوائق.',
+    badge: 'مستمر'
+  }
+];
+
+const faqs = [
+  {
+    question: 'هل النظام يدعم متطلبات هيئة الزكاة والضريبة والجمارك (الفوترة الإلكترونية)؟',
+    answer: 'نعم، النظام مهيأ بالكامل لمتطلبات الفوترة الإلكترونية في المملكة العربية السعودية بمرحلتيها الأولى والثانية، مما يضمن التزامك التام باللوائح.'
+  },
+  {
+    question: 'هل هناك حد أقصى لعدد المستخدمين؟',
+    answer: 'لا، بفضل مبنائه على Odoo Community، لا نفرض رسوماً على تراخيص المستخدمين. يمكنك إضافة أي عدد تريده من الموظفين دون زيادة في تكلفة الترخيص.'
+  },
+  {
+    question: 'هل يمكن تخصيص النظام ليناسب سير عمل شركتي؟',
+    answer: 'بالتأكيد. النظام يتميز بمرونة عالية، ويمكننا بناء وتخصيص دورات عمل، تقارير، وشاشات إضافية تناسب احتياجاتك التشغيلية الدقيقة.'
+  },
+  {
+    question: 'ما هو الفرق بين نظامكم ونسخة أودو إنتربرايز (Odoo Enterprise)؟',
+    answer: 'نحن نقدم منصة مستقلة ومخصصة مبنية على قاعدة Odoo Community المفتوحة المصدر. نقوم بتعزيزها بوحدات وتطبيقات خاصة بنيناها لتغطي احتياجات المحاسبة والتقارير التي تكون عادة مفقودة في النسخة المجانية، وبذلك نوفر لك حلاً متكاملاً بتكلفة تنافسية وبدون رسوم تراخيص سنوية باهظة.'
+  }
+];
+---
+
+<PageLayout
+  title="الرئيسية"
+  description={t.site.description}
+  lang={lang}
+>
+  <!-- 1. Hero -->
+  <Hero
+    lang={lang}
+    headline="نظام إدارة الأعمال المتكامل لنمو شركتك"
+    subline={t.site.description}
+    ctaPrimary={{ label: t.common.requestDemoFree, href: `${base}/demo` }}
+    ctaSecondary={{ label: t.nav.howItWorks, href: `${base}/how-it-works` }}
+  />
+
+  <!-- 2. Trust Bar -->
+  <TrustBar lang={lang} items={trustItems} />
+
+  <!-- 3. Problem / Solution -->
+  <section class="section">
+    <div class="container text-center mb-12">
+      <span class="section-label">لماذا تحتاج إلى التغيير؟</span>
+      <h2 class="section-title">التحديات التي نواجهها في الأنظمة التقليدية</h2>
+    </div>
+    <div class="container-lg">
+      <ProblemSection lang={lang} problems={problems} />
+    </div>
+  </section>
+
+  <!-- 4. ERP Modules -->
+  <section class="section bg-surface/40">
+    <div class="container text-center mb-12">
+      <span class="section-label">{t.common.modulesTitle}</span>
+      <h2 class="section-title">كل ما تحتاجه لإدارة شركتك في مكان واحد</h2>
+      <p class="section-body max-w-2xl mx-auto">
+        نظام مترابط يغطي جميع جوانب عملك بدءاً من المبيعات والمشتريات وصولاً إلى المحاسبة والتقارير المتقدمة.
+      </p>
+    </div>
+    <div class="container-lg">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {topModules.map((m, i) => <ModuleCard {...m} index={i} />)}
+      </div>
+      <div class="text-center mt-10">
+        <a href={`${base}/solutions`} class="btn btn-secondary">
+          {t.common.viewAll} الوحدات
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Industries -->
+  <section class="section">
+    <div class="container text-center mb-12">
+      <span class="section-label">{t.common.industriesTitle}</span>
+      <h2 class="section-title">حلول مخصصة لقطاعك</h2>
+    </div>
+    <div class="container-lg">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {topIndustries.map((ind, i) => <IndustryCard {...ind} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Process -->
+  <section class="section border-t border-surface-border">
+    <div class="container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <span class="section-label">منهجية العمل</span>
+          <h2 class="section-title">رحلة انتقال سلسة وآمنة لنظامك الجديد</h2>
+          <p class="section-body mb-8">
+            نحن ندرك أن تغيير الأنظمة قد يكون مقلقاً، لذلك صممنا خطة انتقال تدريجية ومنظمة تضمن استمرار عملك دون انقطاع وتدريب فريقك خطوة بخطوة.
+          </p>
+          <a href={`${base}/how-it-works`} class="btn btn-secondary inline-flex">
+            التفاصيل الكاملة لآلية العمل
+          </a>
+        </div>
+        <div class="bg-surface-card p-8 rounded-2xl border border-surface-border shadow-card">
+          <ProcessSteps lang={lang} steps={implementationSteps} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <section class="section bg-surface/40">
+    <div class="container-sm">
+      <div class="text-center mb-12">
+        <span class="section-label">إجابات استفساراتك</span>
+        <h2 class="section-title">{t.nav.faq}</h2>
+      </div>
+      <FAQ lang={lang} items={faqs} />
+    </div>
+  </section>
+
+  <!-- 8. CTA -->
+  <CTABanner lang={lang} />
+</PageLayout>

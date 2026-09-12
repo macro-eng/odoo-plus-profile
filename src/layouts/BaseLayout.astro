@@ -1,0 +1,153 @@
+---
+/**
+ * BaseLayout.astro
+ * The single HTML document root. Handles:
+ *  - lang / dir attributes
+ *  - Dark / Light theme via data-theme on <html>
+ *  - All <head> meta (title, description, canonical, hreflang, OG, Twitter, Schema.org)
+ *  - Google Fonts preload
+ *  - Global CSS import
+ */
+
+import '../styles/global.css';
+import type { Locale } from '../i18n/types';
+
+export interface Props {
+  title:        string;
+  description:  string;
+  lang:         Locale;
+  canonicalURL?: string;
+  ogImage?:     string;
+  ogType?:      string;
+  noIndex?:     boolean;
+}
+
+const {
+  title,
+  description,
+  lang,
+  canonicalURL,
+  ogImage,
+  ogType    = 'website',
+  noIndex   = false,
+} = Astro.props;
+
+const SITE_NAME   = 'أودو ERP';
+const DOMAIN      = 'https://PLACEHOLDER_DOMAIN.com'; // [DEPLOY_DOMAIN]
+const DEFAULT_OG  = `${DOMAIN}/assets/og-default.png`;
+
+const dir      = lang === 'ar' ? 'rtl' : 'ltr';
+const canon    = canonicalURL ?? `${DOMAIN}${Astro.url.pathname}`;
+const arPath   = `${DOMAIN}${Astro.url.pathname.replace(/^\/(ar|en)/, '/ar')}`;
+const enPath   = `${DOMAIN}${Astro.url.pathname.replace(/^\/(ar|en)/, '/en')}`;
+const ogLocale = lang === 'ar' ? 'ar_SA' : 'en_US';
+const ogLocaleAlt = lang === 'ar' ? 'en_US' : 'ar_SA';
+const fullTitle = `${title} | ${SITE_NAME}`;
+---
+
+<!DOCTYPE html>
+<html lang={lang} dir={dir} class="scroll-smooth" data-theme="dark">
+<head>
+  <!-- Theme flash prevention — must be inline, before any CSS -->
+  <script is:inline>
+    (function(){
+      try {
+        var t = localStorage.getItem('theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch(e){}
+    })();
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#714B67" />
+  {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+  <!-- Primary Meta ─────────────────────────────────────────── -->
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canon} />
+
+  <!-- hreflang ─────────────────────────────────────────────── -->
+  <link rel="alternate" hreflang="ar"        href={arPath} />
+  <link rel="alternate" hreflang="en"        href={enPath} />
+  <link rel="alternate" hreflang="x-default" href={arPath} />
+
+  <!-- Open Graph ───────────────────────────────────────────── -->
+  <meta property="og:type"              content={ogType} />
+  <meta property="og:title"             content={fullTitle} />
+  <meta property="og:description"       content={description} />
+  <meta property="og:url"               content={canon} />
+  <meta property="og:site_name"         content={SITE_NAME} />
+  <meta property="og:locale"            content={ogLocale} />
+  <meta property="og:locale:alternate"  content={ogLocaleAlt} />
+  <meta property="og:image"             content={ogImage ?? DEFAULT_OG} />
+  <meta property="og:image:width"       content="1200" />
+  <meta property="og:image:height"      content="630" />
+  <meta property="og:image:alt"         content={fullTitle} />
+
+  <!-- Twitter Card ─────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={ogImage ?? DEFAULT_OG} />
+
+  <!-- Structured Data: Organization ───────────────────────── -->
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context":    "https://schema.org",
+    "@type":       "Organization",
+    "name":        SITE_NAME,
+    "url":         DOMAIN,
+    "description": description,
+    "contactPoint": {
+      "@type":       "ContactPoint",
+      "contactType": "sales",
+      "email":       "software196388@gmail.com",
+      "telephone":   "+967737283328",
+    },
+  })} />
+
+  <!-- Favicon ──────────────────────────────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Fonts ────────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap"
+  />
+
+  <!-- Page-level head slot (for extra scripts / preloads) ──── -->
+  <slot name="head" />
+</head>
+<body>
+  <slot />
+
+  <!-- Theme toggle script (runs after page load) -->
+  <script is:inline>
+    window.__setTheme = function(t) {
+      document.documentElement.setAttribute('data-theme', t);
+      try { localStorage.setItem('theme', t); } catch(e){}
+      // update all toggle buttons
+      document.querySelectorAll('[data-theme-toggle]').forEach(function(btn) {
+        btn.setAttribute('aria-label', t === 'dark' ? 'تفعيل الوضع المضيء' : 'تفعيل الوضع الداكن');
+        var iconDark  = btn.querySelector('.icon-dark');
+        var iconLight = btn.querySelector('.icon-light');
+        if (iconDark)  iconDark.style.display  = t === 'dark'  ? 'none' : 'block';
+        if (iconLight) iconLight.style.display = t === 'light' ? 'none' : 'block';
+      });
+    };
+    document.addEventListener('DOMContentLoaded', function() {
+      var current = document.documentElement.getAttribute('data-theme') || 'dark';
+      window.__setTheme(current);
+      document.querySelectorAll('[data-theme-toggle]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          window.__setTheme(next);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

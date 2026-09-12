@@ -1,0 +1,23 @@
+---
+/**
+ * Root index.astro
+ * Redirects to the default language prefix (/ar).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// If deployed to Cloudflare Pages / Netlify with edge middleware, 
+// this redirect can happen at the edge. For pure static hosting (GitHub Pages),
+// this meta-refresh acts as a fallback.
+---
+
+<BaseLayout 
+  title="Redirecting..." 
+  description="Redirecting to Arabic version" 
+  lang="ar"
+  noIndex={true}
+>
+  <meta http-equiv="refresh" content="0;url=/ar/" slot="head" />
+  <script slot="head">
+    window.location.href = '/ar/';
+  </script>
+</BaseLayout>

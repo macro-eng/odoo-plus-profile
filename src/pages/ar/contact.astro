@@ -1,0 +1,32 @@
+---
+/**
+ * ar/contact.astro — Contact page.
+ * Reuses the DemoForm as a general contact form since both are static mailto/whatsapp.
+ */
+
+import PageLayout from '../../layouts/PageLayout.astro';
+import DemoForm   from '../../components/DemoForm.astro';
+
+const lang = 'ar';
+---
+
+<PageLayout
+  title="تواصل معنا"
+  description="نحن هنا لمساعدتك. تواصل معنا لأي استفسارات حول خدماتنا، تسعيرنا، أو طلب استشارة مجانية."
+  lang={lang}
+>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">تواصل معنا</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">
+        سواء كان لديك استفسار بسيط أو رغبة في مناقشة مشروع ضخم، نحن مستعدون للاستماع لك.
+      </p>
+    </div>
+  </section>
+
+  <section class="section -mt-10">
+    <div class="container-lg">
+      <DemoForm lang={lang} />
+    </div>
+  </section>
+</PageLayout>

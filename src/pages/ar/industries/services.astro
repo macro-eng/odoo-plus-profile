@@ -1,0 +1,59 @@
+---
+/**
+ * ar/industries/services.astro
+ */
+
+import IndustryLayout from '../../../layouts/IndustryLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>`;
+
+const challenges = [
+  {
+    title: 'تتبع الوقت المفوتر (Billable Hours)',
+    description: 'صعوبة تسجيل أوقات العمل الفعلية للموظفين على مشاريع العملاء لإصدار الفواتير الدقيقة.'
+  },
+  {
+    title: 'تجاوز ميزانية المشاريع',
+    description: 'عدم وجود آلية حية لمقارنة التكاليف (الرواتب والجهد) بالعوائد قبل انتهاء المشروع.'
+  },
+  {
+    title: 'تجديد عقود الصيانة والخدمات',
+    description: 'نسيان مواعيد تجديد عقود العملاء لعدم وجود نظام تنبيهات وأتمتة للفوترة الدورية.'
+  },
+  {
+    title: 'تشتت التواصل بين الفريق',
+    description: 'استخدام أدوات مختلفة للبريد الإلكتروني، إدارة المهام، ومشاركة الملفات مع العميل.'
+  }
+];
+
+const solutions = [
+  'نظام مشاريع مدمج بـ Timesheets لتسجيل ساعات العمل وإصدار الفواتير بناءً عليها تلقائياً.',
+  'مراكز تكلفة تحليلية تعرض ربحية كل مشروع وكل خدمة مقدمة بشكل لحظي.',
+  'وحدة عقود تطلق فواتير دورية (شهرياً/سنوياً) وترسلها للعملاء بشكل آلي.',
+  'مساحة عمل موحدة لكل مشروع تتيح للفريق التعاون ومشاركة الملفات في مكان واحد.'
+];
+
+const recommendedModules = [
+  { name: t.nav.modules.projects, slug: 'projects' },
+  { name: t.nav.modules.sales, slug: 'sales' },
+  { name: t.nav.modules.accounting, slug: 'accounting' },
+  { name: t.nav.modules.hr, slug: 'hr' }
+];
+---
+
+<IndustryLayout
+  lang={lang}
+  title={`قطاع الخدمات والمشاريع | ${t.site.name}`}
+  metaDescription="نظام ERP لشركات الخدمات والمقاولات والاستشارات؛ تتبع الوقت، إدارة المهام، وتحليل ربحية كل مشروع بدقة."
+  industryName={t.nav.industryMenu.services}
+  tagline="مشاريع منجزة في وقتها، وضمن ميزانيتها"
+  overview="بالنسبة لشركات الخدمات والاستشارات، المورد الأساسي هو وقت الموظفين. يساعدك نظامنا على تحويل الوقت إلى إيرادات من خلال تتبع أداء المهام وتسجيل الساعات وتحويلها إلى فواتير الكترونية معتمدة بكل سهولة."
+  challenges={challenges}
+  solutions={solutions}
+  recommendedModules={recommendedModules}
+  iconSvg={iconSvg}
+/>

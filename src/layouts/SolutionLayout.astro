@@ -1,0 +1,172 @@
+---
+/**
+ * SolutionLayout.astro
+ * Reusable layout for all ERP module solution pages
+ * (Accounting, Sales, Purchase, Inventory, POS, HR, Manufacturing, Projects, Reporting).
+ * Accepts module data as props and renders a consistent structure.
+ */
+
+import PageLayout   from './PageLayout.astro';
+import CTABanner    from '../components/CTABanner.astro';
+import type { Locale } from '../i18n/types';
+import { getT }      from '../i18n';
+
+export interface Feature {
+  title:       string;
+  description: string;
+  icon:        string; // inline SVG path string
+}
+
+export interface Props {
+  lang:         Locale;
+  slug:         string;        // e.g. 'accounting'
+  title:        string;        // page <title>
+  metaDescription: string;
+  moduleName:   string;        // e.g. 'المحاسبة'
+  tagline:      string;
+  overview:     string;
+  features:     Feature[];
+  useCases:     string[];
+  targetAudience: string;
+  iconSvg:      string;        // full SVG markup for the hero icon
+}
+
+const {
+  lang,
+  slug,
+  title,
+  metaDescription,
+  moduleName,
+  tagline,
+  overview,
+  features,
+  useCases,
+  targetAudience,
+  iconSvg,
+} = Astro.props;
+
+const t = getT(lang);
+const solutionsPath = `/${lang}/solutions`;
+---
+
+<PageLayout title={title} description={metaDescription} lang={lang}>
+  <!-- ── Breadcrumb ─────────────────────────────────────────── -->
+  <nav
+    aria-label={lang === 'ar' ? 'مسار التنقل' : 'Breadcrumb'}
+    class="border-b border-surface-border"
+  >
+    <div class="container section-sm py-3 flex items-center gap-2 text-sm text-content-muted">
+      <a href={`/${lang}`} class="hover:text-content transition-colors">
+        {lang === 'ar' ? 'الرئيسية' : 'Home'}
+      </a>
+      <span class="opacity-40">›</span>
+      <a href={solutionsPath} class="hover:text-content transition-colors">
+        {t.nav.solutions}
+      </a>
+      <span class="opacity-40">›</span>
+      <span class="text-content">{moduleName}</span>
+    </div>
+  </nav>
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="py-16 px-4" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, #714B67 15%, var(--surface-dark)) 0%, var(--surface-dark) 60%);">
+    <div class="container-lg">
+      <div class="grid lg:grid-cols-2 gap-10 items-center">
+        <!-- Text -->
+        <div class="max-w-2xl">
+          <div class="icon-box icon-box-lg mb-6" aria-hidden="true" set:html={iconSvg} />
+          <span class="section-label">{t.nav.solutions}</span>
+          <h1 class="text-4xl md:text-5xl font-bold mb-4" style="color: var(--text)">{moduleName}</h1>
+          <p class="text-xl text-brand-400 font-medium mb-4">{tagline}</p>
+          <p class="text-lg leading-relaxed max-w-xl mb-8" style="color: var(--text-secondary)">{overview}</p>
+          <div class="flex flex-wrap gap-4">
+            <a href={`/${lang}/demo`} class="btn-primary px-6 py-3 text-base rounded-xl font-bold shadow-brand inline-flex items-center gap-2">
+              {t.common.requestDemoFree}
+            </a>
+            <a href={`/${lang}/contact`} class="px-6 py-3 text-base rounded-xl font-bold inline-flex items-center gap-2 border transition-all hover:border-brand-500" style="border-color: var(--surface-border); color: var(--text)">
+              {t.common.contactUs}
+            </a>
+          </div>
+        </div>
+        <!-- Screenshot (User should upload to public/images/modules/) -->
+        <div class="hidden lg:block rounded-2xl overflow-hidden shadow-2xl" style="border: 1px solid var(--surface-border)">
+          <img
+            src={`/images/modules/${slug}.png`}
+            alt={`لقطة شاشة وحدة ${moduleName} في أودو Enterprise`}
+            width="680"
+            height="420"
+            loading="eager"
+            decoding="async"
+            class="w-full h-auto object-cover"
+            onerror="this.parentElement.style.display='none'"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features Grid ───────────────────────────────────────── -->
+  <section class="section">
+    <div class="container">
+      <span class="section-label">{t.common.keyFeatures}</span>
+      <h2 class="section-title">{lang === 'ar' ? `مميزات وحدة ${moduleName}` : `${moduleName} Features`}</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10">
+        {features.map((feature, i) => (
+          <article
+            class="card-hover p-6 animate-slide-up"
+            style={`animation-delay: ${i * 80}ms`}
+          >
+            <div
+              class="icon-box mb-4"
+              aria-hidden="true"
+              set:html={feature.icon}
+            />
+            <h3 class="text-lg font-semibold text-content mb-2">{feature.title}</h3>
+            <p class="text-content-secondary text-sm leading-relaxed">{feature.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Use Cases ───────────────────────────────────────────── -->
+  {useCases.length > 0 && (
+    <section class="section bg-surface/40">
+      <div class="container-sm">
+        <span class="section-label">{t.common.useCases}</span>
+        <h2 class="section-title">{lang === 'ar' ? 'من يستفيد من هذه الوحدة؟' : 'Who Benefits From This Module?'}</h2>
+        <p class="section-body mb-8">{targetAudience}</p>
+
+        <ul class="space-y-3 mt-6" role="list">
+          {useCases.map((uc) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-1 w-5 h-5 rounded-full bg-brand-500/20 flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+                <svg class="w-3 h-3 text-brand-400" viewBox="0 0 12 12" fill="none">
+                  <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="text-content-secondary">{uc}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- ── Back link ───────────────────────────────────────────── -->
+  <div class="container section-sm">
+    <a
+      href={solutionsPath}
+      class="inline-flex items-center gap-2 text-brand-400 hover:text-brand-300 transition-colors text-sm font-medium"
+    >
+      <svg class="w-4 h-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+      </svg>
+      {t.common.backToSolutions}
+    </a>
+  </div>
+
+  <!-- ── CTA Banner ──────────────────────────────────────────── -->
+  <CTABanner lang={lang} />
+</PageLayout>

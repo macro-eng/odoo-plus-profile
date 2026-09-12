@@ -1,0 +1,66 @@
+---
+/**
+ * ar/solutions/hr.astro
+ */
+
+import SolutionLayout from '../../../layouts/SolutionLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`;
+
+const features = [
+  {
+    title: 'ملف الموظف الشامل',
+    description: 'قاعدة بيانات مركزية تحتوي على جميع تفاصيل الموظف، عقده، مستنداته، وتاريخه الوظيفي في مكان واحد.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"/></svg>`
+  },
+  {
+    title: 'الحضور والانصراف',
+    description: 'ربط مباشر مع أجهزة البصمة، تسجيل الدخول والخروج عبر النظام، مع حساب آلي لساعات العمل والإضافي والتأخير.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+  },
+  {
+    title: 'إدارة الإجازات والمغادرات',
+    description: 'نظام خدمة ذاتية للموظفين لطلب الإجازات، وتتبع الرصيد، وتوجيه الطلب للمدير المباشر للموافقة إلكترونياً.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>`
+  },
+  {
+    title: 'مسيرات الرواتب (Payroll)',
+    description: 'إنشاء مسيرات الرواتب بضغطة زر بناءً على الحضور والإجازات والخصومات والمكافآت، وإنشاء القيود المحاسبية آلياً.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`
+  },
+  {
+    title: 'إدارة التوظيف',
+    description: 'نشر الوظائف الشاغرة، استقبال السير الذاتية، تتبع مراحل المقابلات، وتعيين المرشحين بضغطة واحدة.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`
+  },
+  {
+    title: 'تقييم الأداء',
+    description: 'تحديد أهداف الموظفين، تقييمهم بشكل دوري، واستخدام النتائج في اتخاذ قرارات الترقية أو المكافآت.',
+    icon: `<svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>`
+  }
+];
+
+const useCases = [
+  'الشركات التي تملك عدداً كبيراً من الموظفين وتحتاج لأتمتة مسيرات الرواتب.',
+  'المنشآت التي ترغب بتطبيق نظام الخدمة الذاتية (Self-Service) لتقليل العبء الإداري.',
+  'الإدارات التي تسعى لتنظيم عمليات التوظيف والتدريب وتقييم الأداء.'
+];
+---
+
+<SolutionLayout
+  lang={lang}
+  slug="hr"
+  title={`وحدة الموارد البشرية | ${t.site.name}`}
+  metaDescription="إدارة متكاملة للموظفين من التوظيف حتى مسيرات الرواتب وتقييم الأداء في منصة واحدة."
+  moduleName={t.nav.modules.hr}
+  tagline="رعاية موظفيك بأقل جهد إداري"
+  overview="حوّل قسم الموارد البشرية من قسم معاملات ورقية إلى قسم استراتيجي. تتيح لك الوحدة إدارة كل ما يتعلق بالموظفين بدءاً من التوظيف، والحضور، والإجازات، وصولاً إلى إعداد مسيرات الرواتب آلياً وترحيلها إلى الحسابات بدقة تامة."
+  features={features}
+  useCases={useCases}
+  targetAudience="مدراء الموارد البشرية (HR)، المحاسبون، ومدراء الأقسام."
+  iconSvg={iconSvg}
+/>

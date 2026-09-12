@@ -1,0 +1,33 @@
+---
+/**
+ * ModuleCard.astro — Card for a single ERP module displayed in the modules grid.
+ */
+
+export interface Props {
+  name:        string;
+  description: string;
+  href:        string;
+  iconSvg:     string;
+  index?:      number;
+}
+const { name, description, href, iconSvg, index = 0 } = Astro.props;
+---
+
+<article
+  class="card-hover p-6 flex flex-col animate-slide-up"
+  style={`animation-delay: ${index * 70}ms`}
+>
+  <div class="icon-box flex-shrink-0" aria-hidden="true" set:html={iconSvg} />
+  <h3 class="text-base font-semibold text-content mt-4 mb-2">{name}</h3>
+  <p class="text-content-secondary text-sm leading-relaxed flex-1">{description}</p>
+  <a
+    href={href}
+    class="inline-flex items-center gap-1.5 mt-5 text-sm font-medium text-brand-400 hover:text-brand-300 transition-colors"
+    aria-label={name}
+  >
+    <span>اعرف أكثر</span>
+    <svg class="w-4 h-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+    </svg>
+  </a>
+</article>

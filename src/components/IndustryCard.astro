@@ -1,0 +1,33 @@
+---
+/**
+ * IndustryCard.astro — Card for a single industry vertical.
+ */
+
+export interface Props {
+  name:        string;
+  description: string;
+  href:        string;
+  iconSvg:     string;
+  index?:      number;
+}
+const { name, description, href, iconSvg, index = 0 } = Astro.props;
+---
+
+<a
+  href={href}
+  class="card-hover p-6 flex items-start gap-5 group animate-slide-up"
+  style={`animation-delay: ${index * 80}ms`}
+  aria-label={name}
+>
+  <div
+    class="icon-box flex-shrink-0 group-hover:bg-brand-500/25 transition-colors"
+    aria-hidden="true"
+    set:html={iconSvg}
+  />
+  <div>
+    <h3 class="text-base font-semibold text-content mb-1.5 group-hover:text-brand-400 transition-colors">
+      {name}
+    </h3>
+    <p class="text-content-secondary text-sm leading-relaxed">{description}</p>
+  </div>
+</a>

@@ -1,0 +1,59 @@
+---
+/**
+ * ar/industries/retail.astro
+ */
+
+import IndustryLayout from '../../../layouts/IndustryLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>`;
+
+const challenges = [
+  {
+    title: 'تعدد الفروع والمخزون',
+    description: 'صعوبة معرفة المخزون الدقيق في كل فرع بشكل لحظي، مما يؤدي لنفاد المنتجات أو تكدسها.'
+  },
+  {
+    title: 'طوابير الانتظار عند الدفع',
+    description: 'بطء أنظمة نقاط البيع (POS) التقليدية خاصة في أوقات الذروة وانقطاع الإنترنت.'
+  },
+  {
+    title: 'تشتت برامج الولاء',
+    description: 'عدم القدرة على تتبع ولاء العملاء وتقديم مكافآت تناسب سلوكهم الشرائي.'
+  },
+  {
+    title: 'تعقيد إدارة العروض الترويجية',
+    description: 'صعوبة تطبيق الخصومات المعقدة والتخفيضات الموسمية بدقة وبدون أخطاء كاشير.'
+  }
+];
+
+const solutions = [
+  'نظام نقاط بيع (POS) سريع جداً يعمل أوفلاين ويزامن البيانات تلقائياً.',
+  'مزامنة حية للمخزون بين جميع الفروع والمستودعات الرئيسية.',
+  'نظام متكامل لبرامج الولاء والمكافآت والكوبونات.',
+  'شاشات دفع تدعم مسدسات الباركود وطابعات الإيصالات بمرونة.'
+];
+
+const recommendedModules = [
+  { name: t.nav.modules.pos, slug: 'pos' },
+  { name: t.nav.modules.inventory, slug: 'inventory' },
+  { name: t.nav.modules.accounting, slug: 'accounting' },
+  { name: t.nav.modules.purchase, slug: 'purchase' }
+];
+---
+
+<IndustryLayout
+  lang={lang}
+  title={`قطاع التجزئة | ${t.site.name}`}
+  metaDescription="حلول ERP متكاملة لقطاع التجزئة، نقاط بيع سريعة تعمل دون اتصال بالإنترنت، ومزامنة حية للمخزون عبر جميع الفروع."
+  industryName={t.nav.industryMenu.retail}
+  tagline="مبيعات أسرع، وعملاء أكثر ولاءً"
+  overview="يعاني قطاع التجزئة من تعقيدات إدارة المخزون عبر فروع متعددة وتوفير تجربة دفع سريعة للعملاء. يوفر لك نظامنا نقاط بيع (POS) متطورة تتصل مباشرة بمستودعاتك ومحاسبتك لضمان عدم توقف عمليات البيع أبداً، حتى عند انقطاع الإنترنت."
+  challenges={challenges}
+  solutions={solutions}
+  recommendedModules={recommendedModules}
+  iconSvg={iconSvg}
+/>

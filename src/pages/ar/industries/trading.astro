@@ -1,0 +1,59 @@
+---
+/**
+ * ar/industries/trading.astro
+ */
+
+import IndustryLayout from '../../../layouts/IndustryLayout.astro';
+import { getT }       from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>`;
+
+const challenges = [
+  {
+    title: 'حساب تكلفة الاستيراد (Landed Cost)',
+    description: 'صعوبة دمج مصاريف الشحن، الجمارك، والتأمين للوصول للتكلفة الحقيقية للصنف المستورد.'
+  },
+  {
+    title: 'تعدد الموردين وقوائم الأسعار',
+    description: 'تتبع عروض الأسعار المتغيرة وتاريخ الشراء من موردين مختلفين يدوياً.'
+  },
+  {
+    title: 'إدارة البضائع في الطريق (In Transit)',
+    description: 'غياب الرؤية الواضحة عن مكان الشحنات والكميات المتوقع وصولها ومواعيد الاستلام.'
+  },
+  {
+    title: 'الربط غير الدقيق للمحاسبة',
+    description: 'دفع فواتير استيراد دون ربطها الفعلي بالكميات المستلمة في المستودع.'
+  }
+];
+
+const solutions = [
+  'نظام ذكي لحساب تكاليف الاستيراد (Landed Costs) وتوزيعها على الأصناف.',
+  'أتمتة أوامر الشراء وإدارة مناقصات الموردين.',
+  'إدارة دقيقة لمسارات الشحن ومستودعات الترانزيت.',
+  'ربط كامل (3-Way Matching) بين أمر الشراء، إيصال الاستلام، وفاتورة المورد لضمان عدم وجود تلاعب.'
+];
+
+const recommendedModules = [
+  { name: t.nav.modules.purchase, slug: 'purchase' },
+  { name: t.nav.modules.inventory, slug: 'inventory' },
+  { name: t.nav.modules.sales, slug: 'sales' },
+  { name: t.nav.modules.accounting, slug: 'accounting' }
+];
+---
+
+<IndustryLayout
+  lang={lang}
+  title={`الاستيراد والتوزيع | ${t.site.name}`}
+  metaDescription="حلول ERP ذكية للشركات التجارية وقطاع الاستيراد، حساب آلي لتكاليف الاستيراد وإدارة متقدمة لسلاسل الإمداد."
+  industryName={t.nav.industryMenu.trading}
+  tagline="سلاسل إمداد تحت السيطرة"
+  overview="يتطلب قطاع الاستيراد والتوزيع دقة عالية في حساب تكاليف البضائع ومراقبة حية للمخزون في الترانزيت. من خلال نظامنا، يمكنك إدارة مورديك الدوليين والمحليين بسهولة، وتوزيع المصاريف الإضافية (مثل الجمارك والشحن) لضمان تسعير المنتجات بشكل مربح."
+  challenges={challenges}
+  solutions={solutions}
+  recommendedModules={recommendedModules}
+  iconSvg={iconSvg}
+/>

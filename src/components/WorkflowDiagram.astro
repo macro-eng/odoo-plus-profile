@@ -1,0 +1,56 @@
+---
+/**
+ * WorkflowDiagram.astro — Visual horizontal step-by-step flow
+ * showing how the ERP implementation process works.
+ * SVG arrows are RTL-aware.
+ */
+
+export interface Step {
+  number: number;
+  title:  string;
+  body:   string;
+  icon:   string; // SVG markup
+}
+
+export interface Props {
+  steps: Step[];
+  lang?: string;
+}
+const { steps, lang = 'ar' } = Astro.props;
+---
+
+<ol class="relative" aria-label={lang === 'ar' ? 'خطوات التطبيق' : 'Implementation steps'}>
+  <!-- Connecting line (desktop only) -->
+  <div
+    class="hidden lg:block absolute top-8 start-0 end-0 h-0.5 bg-surface-border"
+    aria-hidden="true"
+  >
+    <div class="h-full bg-brand-gradient opacity-30"/>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 relative z-10">
+    {steps.map((step, i) => (
+      <li class="flex flex-col items-center text-center lg:items-start lg:text-start animate-fade-in" style={`animation-delay: ${i * 100}ms`}>
+
+        <!-- Step number bubble -->
+        <div
+          class="w-16 h-16 rounded-full bg-brand-gradient flex items-center justify-center
+                 text-white font-bold text-xl shadow-brand mb-5 flex-shrink-0 relative"
+          aria-hidden="true"
+        >
+          {step.number}
+        </div>
+
+        <!-- Icon -->
+        <div
+          class="icon-box mb-3"
+          aria-hidden="true"
+          set:html={step.icon}
+        />
+
+        <h3 class="font-semibold text-content text-base mb-2">{step.title}</h3>
+        <p class="text-content-secondary text-sm leading-relaxed">{step.body}</p>
+      </li>
+    ))}
+  </div>
+</ol>
