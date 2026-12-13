@@ -50,20 +50,9 @@ const {
 const t = getT(lang);
 const solutionsPath = `/${lang}/solutions`;
 const moduleImagesDirectory = fileURLToPath(new URL('../../public/images/modules/', import.meta.url));
-const moduleImages = existsSync(moduleImagesDirectory)
-  ? readdirSync(moduleImagesDirectory)
-      .filter((filename) => new RegExp(`^${slug}(?:-\\d+)?\\.(?:png|jpe?g|webp|avif)$`, 'i').test(filename))
-      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-      .map((filename) => `/images/modules/${filename}`)
-  : [];
-const carouselImages = moduleImages.length > 0
-  ? moduleImages
-  : ['/images/profa-control-panel.png'];
-const carouselImageAlt = moduleImages.length > 0
-  ? `${lang === 'ar' ? 'لقطة شاشة لوحدة' : 'Screenshot of'} ${moduleName}`
-  : lang === 'ar'
-    ? 'مشغل تطبيقات النظام'
-    : 'System app launcher';
+
+
+
 ---
 
 <PageLayout title={title} description={metaDescription} lang={lang}>
