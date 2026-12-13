@@ -10,7 +10,7 @@ export const en: Translation = {
   site: {
     name:        'ODOOYO',
     tagline:     'The Complete Business Management System',
-    description: 'An independent, customizable ERP platform built on Odoo Community 19, enhanced with advanced accounting, dynamic reporting, and optimized business workflows.',
+    description: 'An independent, customizable ERP platform built on Odoo, enhanced with advanced accounting, dynamic reporting, and optimized business workflows.',
     locale:      'en_US',
     dir:         'ltr',
     lang:        'en',
@@ -50,7 +50,7 @@ export const en: Translation = {
   },
 
   footer: {
-    description: 'An independent ERP platform built on the trusted Odoo Community 19 open-source base, enhanced with specialized business modules.',
+    description: 'An independent ERP platform built on Odoo, enhanced with specialized business modules.',
     columns: {
       solutions:  'Solutions',
       industries: 'Industries',
@@ -88,7 +88,7 @@ export const en: Translation = {
       whatsappDisplay:'WhatsApp: +967 737 283 328',
     },
     copyright: '© {year} ODOOYO. All rights reserved.',
-    builtWith:  'Built on Odoo Community 19',
+    builtWith:  'Built on Odoo',
   },
 
   common: {
