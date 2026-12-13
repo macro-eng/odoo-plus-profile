@@ -7,10 +7,10 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://erp.odooyo.com',
   integrations: [sitemap()],
+
   // Set PUBLIC_SITE_URL in the hosting provider to enable absolute canonical,
   // Open Graph, and sitemap URLs. The placeholder keeps local builds valid.
-  site: process.env.PUBLIC_SITE_URL || 'https://PLACEHOLDER_DOMAIN.com',
-
+  trailingSlash: 'always',
   output: 'static',
 
   vite: {
