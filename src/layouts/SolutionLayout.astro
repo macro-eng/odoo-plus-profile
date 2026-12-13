@@ -50,9 +50,20 @@ const {
 const t = getT(lang);
 const solutionsPath = `/${lang}/solutions`;
 const moduleImagesDirectory = fileURLToPath(new URL('../../public/images/modules/', import.meta.url));
-
-
-
+const moduleImages = existsSync(moduleImagesDirectory)
+  ? readdirSync(moduleImagesDirectory)
+      .filter((filename) => new RegExp(`^${slug}(?:-\\d+)?\\.(?:png|jpe?g|webp|avif)$`, 'i').test(filename))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((filename) => `/images/modules/${filename}`)
+  : [];
+const carouselImages = moduleImages.length > 0
+  ? moduleImages
+  : ['/images/profa-control-panel.png'];
+const carouselImageAlt = moduleImages.length > 0
+  ? `${lang === 'ar' ? 'لقطة شاشة لوحدة' : 'Screenshot of'} ${moduleName}`
+  : lang === 'ar'
+    ? 'مشغل تطبيقات النظام'
+    : 'System app launcher';
 ---
 
 <PageLayout title={title} description={metaDescription} lang={lang}>
@@ -95,7 +106,56 @@ const moduleImagesDirectory = fileURLToPath(new URL('../../public/images/modules
           </div>
         </div>
         <!-- Solution screenshots are loaded from public/images/modules/<slug>[-N].<ext>. -->
-      
+        <div
+          class="solution-carousel"
+          data-solution-carousel
+          role="region"
+          aria-label={lang === 'ar' ? `صور ${moduleName}` : `${moduleName} screenshots`}
+        >
+          <div class="aspect-[680/420] overflow-hidden rounded-2xl border border-surface-border bg-surface-card shadow-2xl">
+            {carouselImages.map((src, index) => (
+              <img
+                src={src}
+                alt={carouselImageAlt}
+                width="680"
+                height="420"
+                loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+                class="h-full w-full object-contain"
+                data-carousel-slide
+                hidden={index !== 0}
+                aria-hidden={index !== 0 ? 'true' : 'false'}
+              />
+            ))}
+          </div>
+          {carouselImages.length > 1 && (
+            <div class="mt-4 flex items-center justify-between">
+              <button
+                type="button"
+                class="btn-secondary px-3 py-2 text-sm"
+                data-carousel-previous
+                aria-label={lang === 'ar' ? 'الصورة السابقة' : 'Previous image'}
+              >
+                <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="m15 18-6-6 6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span class="text-sm text-content-muted" data-carousel-status aria-live="polite" aria-atomic="true">
+                1 / {carouselImages.length}
+              </span>
+              <button
+                type="button"
+                class="btn-secondary px-3 py-2 text-sm"
+                data-carousel-next
+                aria-label={lang === 'ar' ? 'الصورة التالية' : 'Next image'}
+              >
+                <svg class="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   </section>

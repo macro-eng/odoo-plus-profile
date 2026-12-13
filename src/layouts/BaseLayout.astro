@@ -1,14 +1,7 @@
 ---
 /**
- * BaseLayout.astro
- * The single HTML document root. Handles:
- *  - lang / dir attributes
- *  - Dark / Light theme via data-theme on <html>
- *  - All <head> meta (title, description, canonical, hreflang, OG, Twitter, Schema.org)
- *  - Google Fonts preload
- *  - Global CSS import
+ * BaseLayout.astro — shared HTML document shell for the Arabic and English site.
  */
-
 import '../styles/global.css';
 import type { Locale } from '../i18n/types';
 
@@ -17,6 +10,11 @@ export interface Props {
   description:  string;
   lang:         Locale;
   canonicalURL?: string;
+  image?:       string;
+  type?:        'website' | 'article';
+  noindex?:     boolean;
+  // Retain the existing prop names while accepting the names used by the
+  // shared documentation layout.
   ogImage?:     string;
   ogType?:      string;
   noIndex?:     boolean;
@@ -27,9 +25,12 @@ const {
   description,
   lang,
   canonicalURL,
+  image,
+  type,
+  noindex,
   ogImage,
-  ogType    = 'website',
-  noIndex   = false,
+  ogType,
+  noIndex,
 } = Astro.props;
 
 const SITE_NAME   = 'ODOOYO';
@@ -37,9 +38,12 @@ const SITE_NAME   = 'ODOOYO';
 // environment before publishing so canonical and social URLs are absolute.
 const DOMAIN      = (Astro.site?.toString() ?? 'https://PLACEHOLDER_DOMAIN.com').replace(/\/$/, '');
 const DEFAULT_OG  = `${DOMAIN}/images/odooyo-app-icon-light.svg`;
+const shareImage  = new URL(image ?? ogImage ?? DEFAULT_OG, DOMAIN).href;
+const shareType   = type ?? ogType ?? 'website';
+const hideFromSearch = noindex ?? noIndex ?? false;
 
 const dir      = lang === 'ar' ? 'rtl' : 'ltr';
-const canon    = canonicalURL ?? `${DOMAIN}${Astro.url.pathname}`;
+const canon    = canonicalURL ? new URL(canonicalURL, DOMAIN).href : new URL(Astro.url.pathname, DOMAIN).href;
 const arPath   = `${DOMAIN}${Astro.url.pathname.replace(/^\/(ar|en)/, '/ar')}`;
 const enPath   = `${DOMAIN}${Astro.url.pathname.replace(/^\/(ar|en)/, '/en')}`;
 const ogLocale = lang === 'ar' ? 'ar_SA' : 'en_US';
@@ -63,7 +67,7 @@ const fullTitle = `${title} | ${SITE_NAME}`;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111111" />
-  {noIndex && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="robots" content={hideFromSearch ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
 
   <!-- Primary Meta ─────────────────────────────────────────── -->
   <title>{fullTitle}</title>
@@ -76,14 +80,14 @@ const fullTitle = `${title} | ${SITE_NAME}`;
   <link rel="alternate" hreflang="x-default" href={arPath} />
 
   <!-- Open Graph ───────────────────────────────────────────── -->
-  <meta property="og:type"              content={ogType} />
+  <meta property="og:type"              content={shareType} />
   <meta property="og:title"             content={fullTitle} />
   <meta property="og:description"       content={description} />
   <meta property="og:url"               content={canon} />
   <meta property="og:site_name"         content={SITE_NAME} />
   <meta property="og:locale"            content={ogLocale} />
   <meta property="og:locale:alternate"  content={ogLocaleAlt} />
-  <meta property="og:image"             content={ogImage ?? DEFAULT_OG} />
+  <meta property="og:image"             content={shareImage} />
   <meta property="og:image:width"       content="1200" />
   <meta property="og:image:height"      content="630" />
   <meta property="og:image:alt"         content={fullTitle} />
@@ -92,7 +96,7 @@ const fullTitle = `${title} | ${SITE_NAME}`;
   <meta name="twitter:card"        content="summary_large_image" />
   <meta name="twitter:title"       content={fullTitle} />
   <meta name="twitter:description" content={description} />
-  <meta name="twitter:image"       content={ogImage ?? DEFAULT_OG} />
+  <meta name="twitter:image"       content={shareImage} />
 
   <!-- Structured Data: Organization ───────────────────────── -->
   <script type="application/ld+json" is:inline set:html={JSON.stringify({
@@ -108,6 +112,8 @@ const fullTitle = `${title} | ${SITE_NAME}`;
       "telephone":   "+967737283328",
     },
   })} />
+
+  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
 
   <!-- Favicon ──────────────────────────────────────────────── -->
   <link rel="icon" type="image/svg+xml" href="/images/odooyo-app-icon-light.svg" />

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">ODOOYO application icon</title>
+  <rect x="24" y="24" width="464" height="464" rx="112" fill="#171717"/>
+  <g fill="none" stroke="#F5F0E8" stroke-linecap="round" stroke-linejoin="round" stroke-width="36">
+    <circle cx="256" cy="256" r="150"/>
+    <path d="M150 150l106 106 106-106M256 256v118"/>
+  </g>
+  <path d="M150 150l48 48" fill="none" stroke="#B8734E" stroke-linecap="round" stroke-width="36"/>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 140" role="img" aria-labelledby="title">
+  <title id="title">ODOOYO</title>
+  <text x="0" y="102" fill="#171717" font-family="Arial, Helvetica, sans-serif" font-size="78" font-weight="600" letter-spacing="-6">ODOO</text>
+  <g transform="translate(180 0)" fill="none" stroke="#171717" stroke-linecap="square" stroke-linejoin="miter" stroke-width="15">
+    <path d="M18 25 68 73 118 25M68 73v48"/>
+    <circle cx="145" cy="73" r="48"/>
+  </g>
+  <path d="m228 25 18 18" fill="none" stroke="#B8734E" stroke-linecap="square" stroke-width="15"/>
+</svg>

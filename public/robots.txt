@@ -1,5 +1,20 @@
 User-agent: *
 Allow: /
 
-# Replace PLACEHOLDER_DOMAIN.com with the deployed value in the hosting build.
-Sitemap: https://PLACEHOLDER_DOMAIN.com/sitemap-index.xml
+# --- AI crawlers: explicitly allowed so the docs are discoverable ---
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://erp.odooyo.com/sitemap-index.xml
