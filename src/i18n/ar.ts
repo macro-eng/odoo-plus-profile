@@ -1,11 +1,7 @@
 /**
  * i18n/ar.ts — Arabic (Modern Standard Arabic) translation strings.
  *
- * [BRAND_NAME] placeholder: currently set to "أودو ERP".
- * Replace globally once the final product name is decided.
- *
- * Contact placeholders: replace demo@example.com and +966-XXX-XXXX
- * with real values before going live.
+ * Contact details are shared by the static form and footer links.
  */
 
 import type { Translation } from './types';
@@ -13,9 +9,9 @@ import type { Translation } from './types';
 export const ar: Translation = {
   // ── Site ───────────────────────────────────────────────────
   site: {
-    name:        'أودو ERP',          // [BRAND_NAME]
+    name:        'ODOOYO',
     tagline:     'نظام إدارة الأعمال المتكامل',
-    description: 'منصة ERP مستقلة ومخصصة مبنية على Odoo Community 19، مُعززة بوحدات محاسبة متقدمة وتقارير ديناميكية وسير عمل أعمال محسّن لمختلف القطاعات.',
+    description: 'حلول متكاملة لإدارة الأعمال، مخصصة وفق احتياجات الشركات في مختلف القطاعات.',
     locale:      'ar_SA',
     dir:         'rtl',
     lang:        'ar',
@@ -57,7 +53,7 @@ export const ar: Translation = {
 
   // ── Footer ─────────────────────────────────────────────────
   footer: {
-    description: 'منصة ERP مستقلة مبنية على قاعدة Odoo Community 19 المفتوحة المصدر، مُطوَّرة بوحدات تجارية متخصصة لتلبية احتياجات الأعمال في المنطقة.',
+    description: 'حلول متكاملة لإدارة الأعمال، مع وحدات مخصصة لتلبية احتياجات الشركات في المنطقة.',
     columns: {
       solutions:  'الحلول',
       industries: 'القطاعات',
@@ -98,8 +94,8 @@ export const ar: Translation = {
       whatsapp:       '+967737283328',
       whatsappDisplay:'واتساب: +967 737 283 328',
     },
-    copyright: '© {year} أودو ERP. جميع الحقوق محفوظة.',
-    builtWith:  'مبني على Odoo Community 19',
+    copyright: '© {year} ODOOYO. جميع الحقوق محفوظة.',
+    builtWith:  'حلول مخصصة لإدارة الأعمال',
   },
 
   // ── Common UI strings ──────────────────────────────────────

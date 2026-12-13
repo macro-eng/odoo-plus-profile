@@ -1,8 +1,8 @@
 ---
 /**
  * Hero.astro — Full-viewport homepage hero section.
- * Split layout: text on start, Odoo Enterprise live screenshots on end.
- * Arabic-first, RTL. Screenshots sourced from official Odoo.com assets.
+ * Split layout: text on start, product dashboard screenshot on end.
+ * Arabic-first, RTL. The showcase uses only product assets that exist locally.
  */
 
 import type { Locale } from '../i18n/types';
@@ -16,28 +16,15 @@ export interface Props {
 }
 
 const { lang, headline, subline, ctaPrimary, ctaSecondary } = Astro.props;
-
-// Real Odoo Enterprise screenshots (User should upload these to public/images/)
-const screenshots = [
-  {
-    src: '/images/odoo-enterprise-dashboard.png',
-    alt: 'لوحة تحكم أودو ERP Enterprise',
-  },
-  {
-    src: '/images/odoo-enterprise-sales.png',
-    alt: 'إدارة المبيعات Enterprise',
-  },
-  {
-    src: '/images/odoo-enterprise-inventory.png',
-    alt: 'إدارة المخزون Enterprise',
-  },
-];
+const copy = lang === 'ar'
+  ? { aria: 'قسم الترحيب الرئيسي', users: 'مرنة وقابلة للتخصيص', arabic: 'واجهة عربية واتجاه RTL', branches: 'إدارة متعددة الفروع', dashboard: 'لوحة تحكم النظام' }
+  : { aria: 'Main welcome section', users: 'Flexible and customizable', arabic: 'Arabic-ready RTL interface', branches: 'Multi-branch management', dashboard: 'ERP dashboard' };
 ---
 
 <section
   class="relative min-h-[88vh] flex items-center overflow-hidden"
-  style="background: radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in srgb, #714B67 18%, var(--surface-dark)) 0%, var(--surface-dark) 65%);"
-  aria-label="قسم الترحيب الرئيسي"
+  style="background: radial-gradient(ellipse 80% 60% at 50% -10%, color-mix(in srgb, var(--text-secondary) 18%, var(--surface-dark)) 0%, var(--surface-dark) 65%);"
+  aria-label={copy.aria}
 >
   <!-- Decorative circles -->
   <div class="absolute -top-40 -end-40 w-[600px] h-[600px] rounded-full bg-brand-500/5 blur-3xl pointer-events-none" aria-hidden="true"/>
@@ -51,14 +38,6 @@ const screenshots = [
 
       <!-- ── Left/Start: Copy ─────────────────────────────── -->
       <div class="animate-slide-up">
-
-        <!-- Top badge -->
-        <div class="badge mb-8 inline-flex">
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
-          </svg>
-          مبني على Odoo Community 19
-        </div>
 
         <!-- Headline -->
         <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-balance" style="color: var(--text)">
@@ -97,7 +76,7 @@ const screenshots = [
 
         <!-- Trust chips -->
         <div class="flex flex-wrap gap-2.5 mt-10">
-          {['مفتوح المصدر', 'بلا قيود على المستخدمين', 'قابل للتخصيص', 'دعم RTL', 'تعدد الفروع'].map((chip) => (
+          {[copy.users, copy.arabic, copy.branches].map((chip) => (
             <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs" style="background: var(--surface-card); border: 1px solid var(--surface-border); color: var(--text-secondary)">
               <svg class="w-3 h-3 text-brand-400 flex-shrink-0" viewBox="0 0 12 12" fill="none" aria-hidden="true">
                 <path d="M2 6l3 3 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -113,11 +92,11 @@ const screenshots = [
         <!-- Main screenshot -->
         <div class="relative rounded-2xl overflow-hidden shadow-2xl" style="border: 1px solid var(--surface-border)">
           <img
-            src={screenshots[0].src}
-            alt={screenshots[0].alt}
+            src="/images/profa-control-panel.png"
+            alt={copy.dashboard}
             class="w-full h-auto object-cover"
-            width="720"
-            height="460"
+            width="1366"
+            height="640"
             loading="eager"
             decoding="async"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'"
@@ -128,51 +107,21 @@ const screenshots = [
               <svg class="w-16 h-16 mx-auto mb-3 text-brand-500/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/>
               </svg>
-              <p class="text-sm font-medium" style="color: var(--text-muted)">لوحة تحكم أودو ERP</p>
+              <p class="text-sm font-medium" style="color: var(--text-muted)">{copy.dashboard}</p>
             </div>
           </div>
           <!-- Gradient overlay for better integration -->
           <div class="absolute inset-0 pointer-events-none" style="background: linear-gradient(to bottom, transparent 70%, var(--surface-dark) 100%)"/>
         </div>
 
-        <!-- Two mini floating screenshots -->
-        <div class="absolute -bottom-6 -start-6 w-48 rounded-xl overflow-hidden shadow-xl ring-2 ring-brand-500/30" style="background: var(--surface-card)">
-          <img
-            src={screenshots[1].src}
-            alt={screenshots[1].alt}
-            class="w-full h-auto object-cover"
-            width="240"
-            height="150"
-            loading="lazy"
-            decoding="async"
-            onerror="this.parentElement.style.display='none'"
-          />
-        </div>
-
-        <div class="absolute -top-4 -end-4 w-44 rounded-xl overflow-hidden shadow-xl ring-2 ring-brand-500/20" style="background: var(--surface-card)">
-          <img
-            src={screenshots[2].src}
-            alt={screenshots[2].alt}
-            class="w-full h-auto object-cover"
-            width="220"
-            height="140"
-            loading="lazy"
-            decoding="async"
-            onerror="this.parentElement.style.display='none'"
-          />
-        </div>
-
-        <!-- Floating stat badge -->
+        <!-- Floating product label; no invented performance metric. -->
         <div class="absolute top-6 start-6 px-3 py-2 rounded-xl shadow-lg flex items-center gap-2 animation-delay-300 animate-slide-up" style="background: var(--surface-card); border: 1px solid var(--surface-border)">
           <div class="w-8 h-8 rounded-lg bg-brand-500/20 flex items-center justify-center text-brand-400">
             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
             </svg>
           </div>
-          <div>
-            <p class="text-xs font-bold text-brand-400">+40%</p>
-            <p class="text-[10px]" style="color: var(--text-muted)">كفاءة العمليات</p>
-          </div>
+          <p class="text-xs font-bold text-brand-400">{copy.dashboard}</p>
         </div>
       </div>
     </div>

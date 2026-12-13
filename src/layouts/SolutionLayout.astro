@@ -8,6 +8,8 @@
 
 import PageLayout   from './PageLayout.astro';
 import CTABanner    from '../components/CTABanner.astro';
+import { existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import type { Locale } from '../i18n/types';
 import { getT }      from '../i18n';
 
@@ -47,6 +49,21 @@ const {
 
 const t = getT(lang);
 const solutionsPath = `/${lang}/solutions`;
+const moduleImagesDirectory = fileURLToPath(new URL('../../public/images/modules/', import.meta.url));
+const moduleImages = existsSync(moduleImagesDirectory)
+  ? readdirSync(moduleImagesDirectory)
+      .filter((filename) => new RegExp(`^${slug}(?:-\\d+)?\\.(?:png|jpe?g|webp|avif)$`, 'i').test(filename))
+      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+      .map((filename) => `/images/modules/${filename}`)
+  : [];
+const carouselImages = moduleImages.length > 0
+  ? moduleImages
+  : ['/images/profa-control-panel.png'];
+const carouselImageAlt = moduleImages.length > 0
+  ? `${lang === 'ar' ? 'لقطة شاشة لوحدة' : 'Screenshot of'} ${moduleName}`
+  : lang === 'ar'
+    ? 'مشغل تطبيقات النظام'
+    : 'System app launcher';
 ---
 
 <PageLayout title={title} description={metaDescription} lang={lang}>
@@ -69,7 +86,7 @@ const solutionsPath = `/${lang}/solutions`;
   </nav>
 
   <!-- ── Hero ───────────────────────────────────────────────── -->
-  <section class="py-16 px-4" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, #714B67 15%, var(--surface-dark)) 0%, var(--surface-dark) 60%);">
+  <section class="py-16 px-4" style="background: radial-gradient(ellipse 80% 50% at 50% -10%, color-mix(in srgb, var(--text-secondary) 15%, var(--surface-dark)) 0%, var(--surface-dark) 60%);">
     <div class="container-lg">
       <div class="grid lg:grid-cols-2 gap-10 items-center">
         <!-- Text -->
@@ -88,19 +105,8 @@ const solutionsPath = `/${lang}/solutions`;
             </a>
           </div>
         </div>
-        <!-- Screenshot (User should upload to public/images/modules/) -->
-        <div class="hidden lg:block rounded-2xl overflow-hidden shadow-2xl" style="border: 1px solid var(--surface-border)">
-          <img
-            src={`/images/modules/${slug}.png`}
-            alt={`لقطة شاشة وحدة ${moduleName} في أودو Enterprise`}
-            width="680"
-            height="420"
-            loading="eager"
-            decoding="async"
-            class="w-full h-auto object-cover"
-            onerror="this.parentElement.style.display='none'"
-          />
-        </div>
+        <!-- Solution screenshots are loaded from public/images/modules/<slug>[-N].<ext>. -->
+      
       </div>
     </div>
   </section>
@@ -170,3 +176,26 @@ const solutionsPath = `/${lang}/solutions`;
   <!-- ── CTA Banner ──────────────────────────────────────────── -->
   <CTABanner lang={lang} />
 </PageLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-solution-carousel]').forEach((carousel) => {
+    const slides = Array.from(carousel.querySelectorAll<HTMLElement>('[data-carousel-slide]'));
+    const previous = carousel.querySelector<HTMLButtonElement>('[data-carousel-previous]');
+    const next = carousel.querySelector<HTMLButtonElement>('[data-carousel-next]');
+    const status = carousel.querySelector<HTMLElement>('[data-carousel-status]');
+    let activeIndex = 0;
+
+    const showSlide = (index: number) => {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        const isActive = slideIndex === activeIndex;
+        slide.hidden = !isActive;
+        slide.setAttribute('aria-hidden', String(!isActive));
+      });
+      if (status) status.textContent = `${activeIndex + 1} / ${slides.length}`;
+    };
+
+    previous?.addEventListener('click', () => showSlide(activeIndex - 1));
+    next?.addEventListener('click', () => showSlide(activeIndex + 1));
+  });
+</script>

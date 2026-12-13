@@ -10,14 +10,13 @@ import CTABanner        from '../../components/CTABanner.astro';
 const lang = 'ar';
 
 const comparisonRows = [
-  { feature: 'رسوم تراخيص للمستخدمين', ourSystem: 'مجاناً ومفتوح (غير محدود)', others: 'رسوم شهرية/سنوية لكل مستخدم' },
-  { feature: 'الفوترة الإلكترونية (هيئة الزكاة)', ourSystem: true, others: 'إضافة مدفوعة غالباً' },
-  { feature: 'استضافة البيانات', ourSystem: 'خوادم سحابية مخصصة بحماية تامة', others: 'سيرفرات مشتركة مع شركات أخرى' },
-  { feature: 'إمكانية التعديل والتخصيص برمجياً', ourSystem: true, others: false },
-  { feature: 'نظام محاسبة متكامل القيود والأصول', ourSystem: true, others: 'نظام مبيعات ومشتريات مبسط فقط' },
-  { feature: 'ملكية الكود والبيانات', ourSystem: 'ملك للعميل', others: 'ملك للشركة الموفرة' },
-  { feature: 'دعم إدارة الفروع والشركات المتعددة', ourSystem: true, others: 'يتطلب خططاً بأسعار مضاعفة' },
-  { feature: 'دعم فني وتدريب محلي', ourSystem: true, others: 'عبر نظام تذاكر بطيء' }
+  { feature: 'الأساس التقني', ourSystem: 'Odoo Community 19', others: 'يختلف حسب الحل' },
+  { feature: 'إمكانية التعديل والتخصيص', ourSystem: 'تُحدَّد حسب النطاق', others: 'تختلف حسب المزود' },
+  { feature: 'ترابط العمليات', ourSystem: 'وحدات مترابطة قابلة للتهيئة', others: 'يختلف حسب الحل' },
+  { feature: 'التقارير المخصصة', ourSystem: 'ضمن نطاق التنفيذ', others: 'تختلف حسب المنتج' },
+  { feature: 'الاستضافة والدعم', ourSystem: 'يُحددان في الاتفاقية', others: 'يختلفان حسب المزود' },
+  { feature: 'دعم الفروع', ourSystem: 'يُقيّم حسب احتياج الشركة', others: 'يختلف حسب الحل' },
+  { feature: 'التدريب ونقل البيانات', ourSystem: 'خدمات تنفيذ اختيارية', others: 'تختلف حسب المزود' }
 ];
 ---
 
@@ -30,7 +29,7 @@ const comparisonRows = [
     <div class="container-sm text-center">
       <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">قارن واعرف الفرق</h1>
       <p class="text-xl text-content-secondary leading-relaxed">
-        اكتشف لماذا تختار الشركات منصتنا المفتوحة المصدر بدلاً من الأنظمة السحابية التقليدية باهظة التكاليف.
+        تعرّف على الفروق بين حلولنا والأنظمة السحابية التقليدية من حيث التكلفة والمرونة وملاءمة النظام لاحتياجات شركتك.
       </p>
     </div>
   </section>

@@ -3,8 +3,9 @@ import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  // ─── Replace with your live domain ────────────────────────────────────────
-  site: 'https://PLACEHOLDER_DOMAIN.com',
+  // Set PUBLIC_SITE_URL in the hosting provider to enable absolute canonical,
+  // Open Graph, and sitemap URLs. The placeholder keeps local builds valid.
+  site: process.env.PUBLIC_SITE_URL || 'https://PLACEHOLDER_DOMAIN.com',
 
   output: 'static',
 

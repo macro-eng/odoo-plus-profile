@@ -1,0 +1,80 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import Hero from '../../components/Hero.astro';
+import ModuleCard from '../../components/ModuleCard.astro';
+import IndustryCard from '../../components/IndustryCard.astro';
+import ProcessSteps from '../../components/ProcessSteps.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTABanner from '../../components/CTABanner.astro';
+import { getT } from '../../i18n';
+
+const lang = 'en';
+const t = getT(lang);
+const base = `/${lang}`;
+const icon = (path: string) => `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="${path}"/></svg>`;
+
+const modules = [
+  ['accounting', 'Integrate ledgers, invoicing, assets, and financial workflows.'],
+  ['sales', 'Manage quotations, orders, customers, and the sales pipeline.'],
+  ['inventory', 'Track stock, warehouses, transfers, and replenishment in one place.'],
+  ['hr', 'Organize employees, attendance, leave, and core HR workflows.'],
+].map(([slug, description]) => ({ name: t.nav.modules[slug as keyof typeof t.nav.modules], description, href: `${base}/solutions/${slug}`, iconSvg: icon('M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z') }));
+
+const industries = [
+  ['retail', 'Connect point of sale, inventory, purchasing, and branches.'],
+  ['trading', 'Coordinate purchasing, sales, stock, and landed costs.'],
+  ['services', 'Keep projects, people, billing, and delivery aligned.'],
+].map(([slug, description]) => ({ name: t.nav.industryMenu[slug as 'retail' | 'trading' | 'services'], description, href: `${base}/industries/${slug}`, iconSvg: icon('M4 6h16M4 12h16M4 18h16') }));
+
+const steps = [
+  { title: 'Discovery', body: 'We map your current processes, priorities, and information needs before configuring the platform.', badge: '1 week' },
+  { title: 'Configuration', body: 'We configure the selected modules, roles, workflows, and reports around your operating model.', badge: '1–2 weeks' },
+  { title: 'Migration and training', body: 'We prepare the opening data and train the people who will use the system every day.', badge: '1 week' },
+  { title: 'Go-live and support', body: 'We support the launch, answer questions, and help your team adopt the new workflows.', badge: 'Ongoing' },
+];
+
+const faqs = [
+  { question: 'Is this Odoo Enterprise?', answer: 'No. This is an independent ERP solution built on Odoo Community 19 and extended with custom workflows, reporting, and business modules.' },
+  { question: 'Can the system be customized?', answer: 'Yes. Configuration and custom development can be scoped around your processes, reports, roles, and required integrations.' },
+  { question: 'How is implementation delivered?', answer: 'We start with discovery, then configure the system, prepare data, train users, and support go-live.' },
+];
+---
+
+<PageLayout title="Business management, shaped around your company" description={t.site.description} lang={lang}>
+  <Hero lang={lang} headline="Business management, shaped around your company" subline={t.site.description} ctaPrimary={{ label: t.common.requestDemoFree, href: `${base}/demo` }} ctaSecondary={{ label: t.nav.howItWorks, href: `${base}/how-it-works` }} />
+
+  <section class="section">
+    <div class="container text-center mb-12">
+      <span class="section-label">{t.common.modulesTitle}</span>
+      <h2 class="section-title">The core tools your business needs</h2>
+      <p class="section-body max-w-2xl mx-auto">A connected platform for finance, operations, people, and management decisions.</p>
+    </div>
+    <div class="container-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {modules.map((module, index) => <ModuleCard {...module} index={index} />)}
+    </div>
+  </section>
+
+  <section class="section bg-surface/40">
+    <div class="container text-center mb-12">
+      <span class="section-label">{t.common.industriesTitle}</span>
+      <h2 class="section-title">A practical starting point for your sector</h2>
+    </div>
+    <div class="container-lg grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {industries.map((industry, index) => <IndustryCard {...industry} index={index} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container-sm">
+      <span class="section-label">{t.nav.howItWorks}</span>
+      <h2 class="section-title">A clear path from discovery to go-live</h2>
+      <div class="card p-6 md:p-10 mt-8"><ProcessSteps lang={lang} steps={steps} /></div>
+    </div>
+  </section>
+
+  <section class="section bg-surface/40">
+    <div class="container-sm"><span class="section-label">{t.nav.faq}</span><h2 class="section-title mb-8">Questions business teams usually ask</h2><FAQ lang={lang} items={faqs} /></div>
+  </section>
+
+  <CTABanner lang={lang} />
+</PageLayout>

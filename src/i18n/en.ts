@@ -1,18 +1,14 @@
 /**
  * i18n/en.ts — English translation strings.
  *
- * [DEFERRED] English pages are not built yet.
- * This stub satisfies the Translation type so the i18n/index.ts helper compiles.
- * Expand when EN pages are ready.
- *
- * [BRAND_NAME] placeholder: currently set to "Odoo ERP".
+ * Shared English UI strings used by the /en static route tree.
  */
 
 import type { Translation } from './types';
 
 export const en: Translation = {
   site: {
-    name:        'Odoo ERP',           // [BRAND_NAME]
+    name:        'ODOOYO',
     tagline:     'The Complete Business Management System',
     description: 'An independent, customizable ERP platform built on Odoo Community 19, enhanced with advanced accounting, dynamic reporting, and optimized business workflows.',
     locale:      'en_US',
@@ -87,11 +83,11 @@ export const en: Translation = {
       terms:      'Terms & Conditions',
     },
     contact: {
-      email:          'demo@example.com',
-      whatsapp:       '+966XXXXXXXXX',
-      whatsappDisplay:'WhatsApp: +966-XXX-XXXX',
+      email:          'software196388@gmail.com',
+      whatsapp:       '967737283328',
+      whatsappDisplay:'WhatsApp: +967 737 283 328',
     },
-    copyright: '© {year} Odoo ERP. All rights reserved.',
+    copyright: '© {year} ODOOYO. All rights reserved.',
     builtWith:  'Built on Odoo Community 19',
   },
 
@@ -126,7 +122,7 @@ export const en: Translation = {
     emailCTA:          'Email',
     namePlaceholder:   'Enter your full name',
     emailPlaceholder:  'example@company.com',
-    phonePlaceholder:  '+966-XXX-XXXX',
+    phonePlaceholder:  '+967 737 283 328',
     companyPlaceholder:'Your company name',
     messagePlaceholder:'Briefly describe your industry and key requirements...',
   },

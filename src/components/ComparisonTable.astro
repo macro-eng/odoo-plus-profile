@@ -20,8 +20,8 @@ const othersName = lang === 'ar' ? 'الأنظمة التقليدية' : 'Tradit
 ---
 
 <div class="overflow-x-auto pb-4">
-  <table class="w-full text-sm text-start" aria-label={lang === 'ar' ? 'مقارنة الميزات' : 'Feature Comparison'}>
-    <thead class="text-xs text-content-muted uppercase bg-surface-card border-b border-surface-border">
+  <table class="comparison-table w-full text-sm text-start" aria-label={lang === 'ar' ? 'مقارنة الميزات' : 'Feature Comparison'}>
+    <thead class="text-xs text-content-muted uppercase border-b border-surface-border">
       <tr>
         <th scope="col" class="px-6 py-4 font-semibold w-1/2">{lang === 'ar' ? 'الميزة' : 'Feature'}</th>
         <th scope="col" class="px-6 py-4 font-semibold text-brand-400 bg-brand-500/10 w-1/4 rounded-t-lg">{ourName}</th>
@@ -29,8 +29,8 @@ const othersName = lang === 'ar' ? 'الأنظمة التقليدية' : 'Tradit
       </tr>
     </thead>
     <tbody>
-      {rows.map((row, i) => (
-        <tr class="border-b border-surface-border/50 hover:bg-surface-hover/50 transition-colors">
+      {rows.map((row) => (
+        <tr class="border-b border-surface-border/50 transition-colors">
           <th scope="row" class="px-6 py-4 font-medium text-content whitespace-nowrap text-start">
             {row.feature}
           </th>

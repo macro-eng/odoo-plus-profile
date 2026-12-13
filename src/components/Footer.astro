@@ -21,26 +21,33 @@ const year = resolveCopyright(ft.copyright);
 
       <!-- Brand col (2/5) -->
       <div class="md:col-span-2 space-y-4">
-        <a href={base} class="inline-flex items-center gap-3 group" aria-label="أودو ERP">
-          <svg class="w-10 h-10" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect width="36" height="36" rx="8" fill="#714B67"/>
-            <circle cx="10" cy="10" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="18" cy="10" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="26" cy="10" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="10" cy="18" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="18" cy="18" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="26" cy="18" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="10" cy="26" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="18" cy="26" r="2.5" fill="white" opacity="0.9"/>
-            <circle cx="26" cy="26" r="2.5" fill="white" opacity="0.9"/>
-          </svg>
-          <span class="font-bold text-xl text-content group-hover:text-brand-400 transition-colors">
-            أودو ERP {/* [BRAND_NAME] */}
-          </span>
+        <a href={base} class="brand-logo-link inline-flex items-center group" aria-label={t.site?.name ?? 'ODOOYO'}>
+          <picture class="brand-lockup">
+            <img
+              src="/images/odooyo-lockup-light.svg"
+              alt=""
+              class="brand-lockup-light"
+              width="198"
+              height="84"
+            />
+            <img
+              src="/images/odooyo-lockup-dark.svg"
+              alt=""
+              class="brand-lockup-dark"
+              width="198"
+              height="84"
+            />
+          </picture>
         </a>
 
         <p class="text-content-secondary text-sm leading-relaxed max-w-xs">
           {ft.description}
+        </p>
+
+        <p class="text-sm text-content-secondary">
+          <span class="font-semibold text-content">عبد الرحمن الشرعبي</span>
+          <span class="mx-1.5" aria-hidden="true">·</span>
+          <span>{lang === 'ar' ? 'الرئيس التنفيذي' : 'Chief Executive Officer'}</span>
         </p>
 
         <!-- Built-on badge -->

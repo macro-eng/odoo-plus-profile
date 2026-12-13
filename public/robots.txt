@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Replace PLACEHOLDER_DOMAIN.com with the deployed value in the hosting build.
+Sitemap: https://PLACEHOLDER_DOMAIN.com/sitemap-index.xml

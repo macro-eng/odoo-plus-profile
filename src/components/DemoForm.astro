@@ -1,8 +1,7 @@
 ---
 /**
  * DemoForm.astro — Static demo request form.
- * No backend — submits via mailto: and provides WhatsApp fallback.
- * Replace DEMO_EMAIL and WHATSAPP_NUMBER before going live.
+ * No backend — submits via mailto: and provides a WhatsApp fallback.
  */
 
 import type { Locale } from '../i18n/types';
@@ -13,10 +12,9 @@ const { lang } = Astro.props;
 const t = getT(lang);
 const d = t.demo;
 
-// [CONTACT_EMAIL] — replace with real email
-const DEMO_EMAIL      = 'demo@example.com';
-// [WHATSAPP_NUMBER] — replace with real WhatsApp number (digits only)
-const WHATSAPP_NUMBER = '966XXXXXXXXX';
+const DEMO_EMAIL      = t.footer.contact.email;
+// wa.me accepts digits only; keep the display formatting in the dictionary.
+const WHATSAPP_NUMBER = t.footer.contact.whatsapp.replace(/\D/g, '');
 ---
 
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-12 items-start">
@@ -134,7 +132,7 @@ const WHATSAPP_NUMBER = '966XXXXXXXXX';
       </div>
       <div>
         <p class="font-semibold text-content text-sm">{d.whatsappCTA}</p>
-        <p class="text-content-muted text-xs mt-0.5" dir="ltr">+966-XXX-XXXX</p>
+        <p class="text-content-muted text-xs mt-0.5" dir="ltr">{t.footer.contact.whatsappDisplay}</p>
       </div>
     </a>
 

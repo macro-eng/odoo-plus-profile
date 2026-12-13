@@ -1,0 +1,32 @@
+---
+import PageLayout from '../../../layouts/PageLayout.astro';
+import IndustryCard from '../../../components/IndustryCard.astro';
+import CTABanner from '../../../components/CTABanner.astro';
+import { getT } from '../../../i18n';
+
+const lang = 'ar';
+const t = getT(lang);
+const iconSvg = `<svg class="w-full h-full" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"/></svg>`;
+const industries = [
+  { key: 'retail', description: 'ربط نقاط البيع والمخزون والمشتريات والفروع في دورة عمل واحدة.', slug: 'retail' },
+  { key: 'trading', description: 'تنظيم المشتريات والمبيعات والمخزون والتكاليف التشغيلية.', slug: 'trading' },
+  { key: 'hotels', description: 'تنسيق العمليات الخلفية والتقارير بما يلائم الأعمال الفندقية.', slug: 'hotels' },
+  { key: 'services', description: 'إدارة المشاريع والموظفين والفوترة ومتابعة التسليم.', slug: 'services' },
+  { key: 'multiBranch', description: 'رؤية موحدة للفروع مع الحفاظ على مرونة التشغيل المحلي.', slug: 'multi-branch' },
+];
+---
+
+<PageLayout title={t.nav.industries} description="حلول إدارة أعمال عملية للقطاعات والشركات متعددة الفروع." lang={lang}>
+  <section class="section bg-hero-gradient">
+    <div class="container-sm text-center">
+      <h1 class="text-4xl md:text-5xl font-bold text-content mb-6">حلول مصممة لقطاعك</h1>
+      <p class="text-xl text-content-secondary leading-relaxed">ابدأ من احتياجات قطاعك، ثم شكّل النظام حول طريقة عمل شركتك.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container-lg grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {industries.map((industry, index) => <IndustryCard name={t.nav.industryMenu[industry.key as keyof typeof t.nav.industryMenu]} description={industry.description} href={`/ar/industries/${industry.slug}`} iconSvg={iconSvg} index={index} />)}
+    </div>
+  </section>
+  <CTABanner lang={lang} />
+</PageLayout>

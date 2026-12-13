@@ -4,11 +4,11 @@
  *  - Desktop: Solutions + Industries mega-dropdowns, dark/light theme toggle
  *  - Mobile: CSS checkbox hamburger menu (zero JS framework)
  *  - RTL-aware layout
- *  - Language switcher removed (Arabic-only build)
+ *  - Language switcher for the Arabic and English static route trees
  */
 
 import type { Locale } from '../i18n/types';
-import { getT } from '../i18n';
+import { getT, getAlternatePath } from '../i18n';
 
 export interface Props {
   lang: Locale;
@@ -17,7 +17,11 @@ const { lang } = Astro.props;
 const t = getT(lang);
 
 const base   = `/${lang}`;
+const alternatePath = getAlternatePath(Astro.url.pathname, lang);
 const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathname.startsWith(href + '/');
+const copy = lang === 'ar'
+  ? { skip: 'انتقل إلى المحتوى', mainNav: 'القائمة الرئيسية', solutions: 'وحدات النظام', industries: 'القطاعات', mobile: 'قائمة الهاتف', openMenu: 'فتح القائمة', theme: 'تبديل الوضع' }
+  : { skip: 'Skip to content', mainNav: 'Main navigation', solutions: 'System modules', industries: 'Industries', mobile: 'Mobile navigation', openMenu: 'Open menu', theme: 'Toggle theme' };
 ---
 
 <header class="sticky top-0 z-50 glass">
@@ -26,35 +30,36 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
     href="#main-content"
     class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:start-4 btn-primary btn-sm"
   >
-    انتقل إلى المحتوى
+    {copy.skip}
   </a>
 
   <div class="container-lg">
     <div class="flex items-center justify-between h-16 gap-6">
 
       <!-- ── Logo ─────────────────────────────────────────── -->
-      <a href={base} class="flex items-center gap-3 flex-shrink-0 group" aria-label={t.site?.name ?? 'أودو ERP'}>
-        <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="8" fill="#714B67"/>
-          <circle cx="10" cy="10" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="18" cy="10" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="26" cy="10" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="10" cy="18" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="18" cy="18" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="26" cy="18" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="10" cy="26" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="18" cy="26" r="2.5" fill="white" opacity="0.9"/>
-          <circle cx="26" cy="26" r="2.5" fill="white" opacity="0.9"/>
-        </svg>
-        <span class="font-bold text-lg group-hover:text-brand-400 transition-colors" style="color: var(--text)">
-          أودو ERP
-        </span>
+      <a href={base} class="brand-logo-link flex items-center flex-shrink-0 group" aria-label="ODOOYO">
+        <picture class="brand-icon">
+          <img
+            src="/images/odooyo-app-icon-light.svg"
+            alt=""
+            class="brand-icon-light w-9 h-9 flex-shrink-0"
+            width="36"
+            height="36"
+          />
+          <img
+            src="/images/odooyo-app-icon-dark.svg"
+            alt=""
+            class="brand-icon-dark w-9 h-9 flex-shrink-0"
+            width="36"
+            height="36"
+          />
+        </picture>
       </a>
 
       <!-- ── Desktop nav ───────────────────────────────────── -->
       <nav
         class="hidden lg:flex items-center gap-1 flex-1 justify-center"
-        aria-label="القائمة الرئيسية"
+        aria-label={copy.mainNav}
       >
         <!-- Solutions dropdown -->
         <div class="relative group">
@@ -73,7 +78,7 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
 
           <!-- Mega dropdown: Solutions -->
           <div class="absolute top-full mt-1 start-0 w-80 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 p-4 z-50 rounded-xl shadow-xl" style="background: var(--surface-card); border: 1px solid var(--surface-border);">
-            <p class="text-xs font-semibold uppercase tracking-widest mb-3 ps-2" style="color: var(--text-muted)">وحدات النظام</p>
+            <p class="text-xs font-semibold uppercase tracking-widest mb-3 ps-2" style="color: var(--text-muted)">{copy.solutions}</p>
             <ul class="grid grid-cols-1 gap-0.5" role="list">
               {Object.entries(t.nav.modules).map(([slug, label]) => (
                 <li>
@@ -112,7 +117,7 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
           </button>
 
           <div class="absolute top-full mt-1 start-0 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 p-4 z-50 rounded-xl shadow-xl" style="background: var(--surface-card); border: 1px solid var(--surface-border);">
-            <p class="text-xs font-semibold uppercase tracking-widest mb-3 ps-2" style="color: var(--text-muted)">القطاعات</p>
+            <p class="text-xs font-semibold uppercase tracking-widest mb-3 ps-2" style="color: var(--text-muted)">{copy.industries}</p>
             <ul class="grid grid-cols-1 gap-0.5" role="list">
               <li><a href={`${base}/industries/retail`}       class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors" style="color: var(--text-secondary)" onmouseover="this.style.background='var(--surface-hover)'; this.style.color='var(--text)'" onmouseout="this.style.background=''; this.style.color='var(--text-secondary)'"><span class="w-1.5 h-1.5 rounded-full bg-brand-500/60 flex-shrink-0"/>{t.nav.industryMenu.retail}</a></li>
               <li><a href={`${base}/industries/trading`}      class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors" style="color: var(--text-secondary)" onmouseover="this.style.background='var(--surface-hover)'; this.style.color='var(--text)'" onmouseout="this.style.background=''; this.style.color='var(--text-secondary)'"><span class="w-1.5 h-1.5 rounded-full bg-brand-500/60 flex-shrink-0"/>{t.nav.industryMenu.trading}</a></li>
@@ -141,13 +146,17 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
 
       <!-- ── Desktop actions ───────────────────────────────── -->
       <div class="hidden lg:flex items-center gap-3 flex-shrink-0">
+        <a href={alternatePath} class="text-sm font-medium text-content-secondary hover:text-content" lang={lang === 'ar' ? 'en' : 'ar'}>
+          {t.nav.switchLang}
+        </a>
+
         <!-- Theme toggle button -->
         <button
           data-theme-toggle
           class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-[var(--surface-card)]"
           style="color: var(--text-muted)"
-          aria-label="تفعيل الوضع المضيء"
-          title="تبديل الوضع"
+          aria-label={copy.theme}
+          title={copy.theme}
         >
           <!-- Moon icon (show in dark mode = click to go light) -->
           <svg class="icon-dark w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -171,7 +180,7 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
           data-theme-toggle
           class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors hover:bg-[var(--surface-card)]"
           style="color: var(--text-muted)"
-          aria-label="تبديل الوضع"
+          aria-label={copy.theme}
         >
           <svg class="icon-dark w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
@@ -184,7 +193,7 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
         <label
           for="mobile-menu-toggle"
           class="flex flex-col gap-1.5 cursor-pointer p-2 rounded-lg transition-colors hover:bg-[var(--surface-card)]"
-          aria-label="فتح القائمة"
+          aria-label={copy.openMenu}
         >
           <span class="w-5 h-0.5 block transition-all" style="background: var(--text)"/>
           <span class="w-5 h-0.5 block transition-all" style="background: var(--text)"/>
@@ -200,7 +209,7 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
   <nav
     class="lg:hidden max-h-0 overflow-hidden peer-checked:max-h-screen transition-all duration-300"
     style="border-top: 1px solid transparent; background: var(--surface)"
-    aria-label="قائمة الهاتف"
+    aria-label={copy.mobile}
   >
     <div class="container py-4 space-y-1">
 
@@ -246,6 +255,7 @@ const isMono = (href: string) => Astro.url.pathname === href || Astro.url.pathna
       ))}
 
       <div class="pt-3 mt-3" style="border-top: 1px solid var(--surface-border)">
+        <a href={alternatePath} class="block px-3 py-2 mb-2 rounded-lg text-sm font-medium" lang={lang === 'ar' ? 'en' : 'ar'} style="color: var(--text-secondary)">{t.nav.switchLang}</a>
         <a href={`${base}/demo`} class="btn-primary w-full justify-center px-5 py-3 text-sm rounded-lg font-semibold inline-flex items-center gap-2">{t.nav.requestDemo}</a>
       </div>
     </div>

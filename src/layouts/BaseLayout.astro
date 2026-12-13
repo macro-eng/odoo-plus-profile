@@ -32,9 +32,11 @@ const {
   noIndex   = false,
 } = Astro.props;
 
-const SITE_NAME   = 'أودو ERP';
-const DOMAIN      = 'https://PLACEHOLDER_DOMAIN.com'; // [DEPLOY_DOMAIN]
-const DEFAULT_OG  = `${DOMAIN}/assets/og-default.png`;
+const SITE_NAME   = 'ODOOYO';
+// Keep the deployment domain in one place. Set PUBLIC_SITE_URL in the build
+// environment before publishing so canonical and social URLs are absolute.
+const DOMAIN      = (Astro.site?.toString() ?? 'https://PLACEHOLDER_DOMAIN.com').replace(/\/$/, '');
+const DEFAULT_OG  = `${DOMAIN}/images/odooyo-app-icon-light.svg`;
 
 const dir      = lang === 'ar' ? 'rtl' : 'ltr';
 const canon    = canonicalURL ?? `${DOMAIN}${Astro.url.pathname}`;
@@ -60,7 +62,7 @@ const fullTitle = `${title} | ${SITE_NAME}`;
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#714B67" />
+  <meta name="theme-color" content="#111111" />
   {noIndex && <meta name="robots" content="noindex, nofollow" />}
 
   <!-- Primary Meta ─────────────────────────────────────────── -->
@@ -108,7 +110,7 @@ const fullTitle = `${title} | ${SITE_NAME}`;
   })} />
 
   <!-- Favicon ──────────────────────────────────────────────── -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/images/odooyo-app-icon-light.svg" />
 
   <!-- Fonts ────────────────────────────────────────────────── -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -131,7 +133,10 @@ const fullTitle = `${title} | ${SITE_NAME}`;
       try { localStorage.setItem('theme', t); } catch(e){}
       // update all toggle buttons
       document.querySelectorAll('[data-theme-toggle]').forEach(function(btn) {
-        btn.setAttribute('aria-label', t === 'dark' ? 'تفعيل الوضع المضيء' : 'تفعيل الوضع الداكن');
+        var isArabic = document.documentElement.lang === 'ar';
+        btn.setAttribute('aria-label', isArabic
+          ? (t === 'dark' ? 'تفعيل الوضع المضيء' : 'تفعيل الوضع الداكن')
+          : (t === 'dark' ? 'Enable light mode' : 'Enable dark mode'));
         var iconDark  = btn.querySelector('.icon-dark');
         var iconLight = btn.querySelector('.icon-light');
         if (iconDark)  iconDark.style.display  = t === 'dark'  ? 'none' : 'block';
